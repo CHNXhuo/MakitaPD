@@ -1,5 +1,5 @@
 
-### [A1] doctor 桥连接验证
+### [T1] doctor 桥连接验证
 - 时间: 2026-12-17 13:55:01 +0800
 - 厂商/模型/版本: 腾讯 / 混元 / Hy
 - 命令: `lceda-pro /e/apps/lceda-pro/lceda-pro.exe doctor`
@@ -12,7 +12,7 @@
 ```
 
 
-### [A2] session list 识别GUI窗口
+### [T2] session list 识别GUI窗口
 - 时间: 2026-12-17 13:55:03 +0800
 - 厂商/模型/版本: 腾讯 / 混元 / Hy
 - 命令: `lceda-pro /e/apps/lceda-pro/lceda-pro.exe session list`
@@ -25,7 +25,7 @@
 ```
 
 
-### [A3] mode query 运行模式
+### [T3] mode query 运行模式
 - 时间: 2026-12-17 13:55:06 +0800
 - 厂商/模型/版本: 腾讯 / 混元 / Hy
 - 命令: `lceda-pro /e/apps/lceda-pro/lceda-pro.exe mode query`
@@ -38,7 +38,7 @@
 ```
 
 
-### [A4] doc api 查询工程接口
+### [T4] doc api 查询工程接口
 - 时间: 2026-12-17 13:55:08 +0800
 - 厂商/模型/版本: 腾讯 / 混元 / Hy
 - 命令: `lceda-pro /e/apps/lceda-pro/lceda-pro.exe doc api --class-name DMT_Project`
