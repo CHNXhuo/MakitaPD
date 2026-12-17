@@ -78,7 +78,7 @@ bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":
 需求变更是特殊的"输入异常"，处理原则：
 
 1. **锁定未变约束**：SPEC 中未受影响的参数标记锁定，禁止重算；
-2. **只走依赖链下游**：如 65W→100W 只重算电流/采样电阻/电感/线材，拓扑与主控不变（见 C3 案例）；
+2. **只走依赖链下游**：如 65W→100W 只重算电流/采样电阻/电感/线材，拓扑与主控不变（见 C2 案例）；
 3. **检查非显然约束**：协议层约束（如 5A 档必须 E-mark 线）不是纯电气计算能推出的，需显式检查清单；
 4. **对比留证**：变更前后差异写入 VERIFY.md。
 
@@ -89,6 +89,6 @@ bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":
 - **场景 3（CLI 被裁剪）**：旧版 `lceda-pro v41.2.1-.2` 反编译确认无 CLI 分发 → 升级 `.6` 后 `CLI usable:true`。
 - **场景 1/2（bridge/版本）**：升级后 `doctor` 返回 `connected:true, versionMatch:true`。
 - **环境变量注入**：`ELECTRON_RUN_AS_NODE` + `NODE_OPTIONS` 双变量干扰 → 包装脚本统一清除。
-- **需求变更**：C3 案例 65W→100W 增量改版演示。
+- **需求变更**：C2 案例 65W→100W 增量改版演示。
 
 这些过程被完整记录在 `ENV_SETUP.md` 和各案例的 `run.log` 中，构成可核验的异常处理证据链。

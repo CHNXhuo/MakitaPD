@@ -1,4 +1,4 @@
-# C3 规格文档 SPEC.md
+# C2 规格文档 SPEC.md
 
 > 由 `power-spec` Skill 产出。本案例同时演示 65W→100W 需求变更的增量改版。
 
