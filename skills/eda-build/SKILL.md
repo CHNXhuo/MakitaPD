@@ -48,8 +48,12 @@ description: >-
       GND→Ground 地(G)；AGND→AnalogGround 模拟地(A)；PGND/机壳地→ProtectGround 保护地(P)；
       VCC/+5V/VBUS/VOUT→Power（net 写实际网名）
       sch_SourcePrimitiveComponent.addNetFlag({projectId,schematicName,pageName,type,net,x,y,rotation:0})
-   b) 跨块信号：引脚短 stub(10–15) + 网络标签（sch_SourcePrimitiveWire.add({line,net}) 或 addNetLabel）；
-      不拉长线；未命名局部节点可不标；Type-C SHIELD→GND
+   b) 连线方式（sch-style §2 直连优先）：
+      · MCU 允许每脚短 stub(10–15) + 网络标签（sch_SourcePrimitiveWire.add({line,net}) 或 addNetLabel）；
+      · DC-DC / 电池管理 / LDO / 运放比较器等**必须直连**：照数据手册 Typical Application，把芯片与电感、
+        输入/输出电容、自举电容、续流二极管、反馈分压、EN 上下拉等用导线连成紧凑参考电路块
+        （左进右出、上电源下地；SW–电感–输出电容成直线；FB 中点直连绕回；EP/GND→PGND）；
+      · 只有块对外接口才用网络标签/电源符号；不拉长线；未命名局部节点可不标；Type-C SHIELD→GND
    c) 单点接地（AGND—0Ω—GND、PGND—磁珠—GND 等）必须显式画出；未用引脚设 no-connect
    d) 不同 net 的 stub 端点不得重合（先算碰撞；C1 就撞过一对，缩短后避开）
    e) 布局按 sch-style：功能分区（左输入/保护→中控制→右功率/输出）、间距≥100、
@@ -90,7 +94,9 @@ description: >-
   `Ground`：rot0=朝下 ｜ 90=朝右 ｜ 180=朝上 ｜ 270=朝左（实测 PNG 确认）。
 - **⚠️ 符号直接贴在引脚坐标上不连通**：`addNetFlag` 锚点与引脚坐标重合（无导线）→ 网表该脚 `net` 为空（C1 v2 踩了 9 个脚）。必须从引脚画一段短导线到符号锚点（导线与符号端点重合）。
 - **⚠️ 导线 net 名不能省**：把 `wire.net` 设为空只是不显示文字，但**多段导线转角 / 汇流节点处几何不合并**（网表出现 `$1Nxx` 自动网名、DRC `SHOWDANDLING`）。**所有导线保留 net 名**；电源/地的网名靠符号与同名导线共同保证。
-- **隐藏导线上的 NET 文字**：`ATTR valueVisible:false` 渲染无效（仍显示）；用 `sch_SourcePrimitiveAttribute.updateNetLabel({projectId,schematicName,pageName, primitiveId:<NET属性id>, x:-500, y:-500})` 把标签移到页外（从 `<page>.esch2` 里找 `ATTR key="NET"` 的 `id` 与 `parentId`；net 属性本身保留）。信号 stub 的标签保留显示。
+- **隐藏导线上的 NET 文字（两处都做，C1 v3 实测）**：① `sch_SourcePrimitiveAttribute.updateNetLabel({projectId,schematicName,pageName, primitiveId:<NET属性id>, x:-500, y:-500})` 把标签移到页外（id 从 `<page>.esch2` 页文档里找 `ATTR key="NET"` 的 `id` 与 `parentId`）；② 在 `<page>.esch2` 里把对应 `ATTR key="NET"` 的 `valueVisible` 改成 `false`（双向同步，编辑器重载后生效）。只做 ① 文字仍显示。信号 stub 的标签保留显示。
+- **GND/电源符号带文字（像 Cycling_MPPT）**：`sch_SourcePrimitiveComponent.updateAttribute({projectId,schematicName,pageName, primitiveId:<net flag的primitiveId>, key:'Global Net Name', valueVisible:true, x, y, rotation:90})`；x/y 为文字相对符号的位置。信号 stub 标签位置用 `updateNetLabel` 改 x/y（贴 stub 端）。
+- **⚠️ 别用 `update({primitiveId, properties:{...}})` 改器件文字**：C1 v3 把 SW1 的 Name 改成字面值后，该器件在会话里失绑（DRC `MISSDEVICE/MISSFOOTPRINT/ATTRMATCHCODE`），改回属性/还原磁盘都不消失。用 `sch_SourcePrimitiveComponent.replace({projectId,schematicName,pageName, primitiveId, libraryUuid:'0819f05c4eef4c71ace90d822a990e87', name:'<器件库名，如 TS-1101-C-W>'})` 从系统库重绑：DRC 归零、值文字正常显示。只改文字位置用 `updateAttribute({primitiveId, key:'Designator'|'Name', x, y})`。
 - **DRC `NETOBJECTONGRID`**：stub 端点/导线坐标要落在 10 的网格上（478/466 → 改 480/470 即清零）。
 - **位号压着符号图形**（D1–D3 的位号压在 LED 箭头、SW1 位号压在开关符号）：`sch_SourcePrimitiveComponent.updateAttribute({projectId,schematicName,pageName, primitiveId, key:'Designator', x, y})` 改到符号上方（C1 v2：D 位号 y+38，SW1 y+30）。
 - **HALF_OFFLINE 下 `sch_ManufactureData.getBomFile()` 报错**（`Cannot read properties of undefined (reading 'uuid')`，带/不带参数都报）→ BOM 改由导出的 `.enet` 中 `components[*].props`（Manufacturer Part / Value / Supplier Part / Supplier Footprint / LCSC Part Name）自行汇总 CSV。
@@ -132,7 +138,8 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 - [ ] 交付物齐全（网表/BOM/原理图/工程包/源码校验 ok:true）
 - [ ] 关会话前已 `sch_Document.save()` 且重取网表确认 net 非空（不能只看元件数）
 - [ ] 会话已正确关闭（无残留 CLI 窗口）
-- [ ] 导出 PNG 复核（对照 sch-style）：电源/地均为符号、network label 不压器件、位号+值无重叠、功能分区/标题栏齐全
-- [ ] 电源/地导线标签已移页外（`updateNetLabel x:-500,y:-500`），图上仅剩符号名 + 信号网络标签
+- [ ] 导出 PNG 复核（对照 sch-style）：电源/地均为符号、MCU 以外芯片外围为直连参考电路（无每脚标签）、位号+值无重叠、功能分区/标题栏齐全
+- [ ] 电源/地导线标签已移页外（`updateNetLabel x:-500,y:-500` + `.esch2` 里 `valueVisible:false`），图上仅剩符号名 + 信号网络标签
 - [ ] 每个电源/地符号都经一段导线连到引脚（不能直贴）；无 `$1Nxx` 自动网名残留
-- [ ] 参考样例：C1 v2（半离线 `.eprj3`，17 元件 / 49 引脚核对一致 / DRC 0/0）见 `tests/case1_1s_5v2a/`
+- [ ] DRC 0/0、网表逐脚核对通过；`sch_Document.save()` 后重开副本复核通过
+- [ ] 参考样例：C1 v3（半离线 `.eprj3`，17 元件 / 55 脚逐脚核对一致 / DRC 0/0，按 MPPT 风格重排）见 `tests/case1_1s_5v2a/`

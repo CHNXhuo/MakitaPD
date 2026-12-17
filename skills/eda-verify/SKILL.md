@@ -85,6 +85,8 @@ description: >-
 | `.epru` 仍报 70 条 `SCHEMA_REQUIRED`（`NO_CONNECT` ATTR 缺 `keyVisible/valueVisible/rotation/color/...`） | 云端保存会精简 API 创建的 NO_CONNECT 记录字段（编辑器加载自动补默认值，DRC/网表正常）。属平台现象：在报告中注明，不要删 no-connect（否则 DRC 回到 6 条 `CHECKFLOATPIN`） |
 | GUI 里只见元件不见导线 | 上游漏了 `sch_Document.save()`（`--destroy` 丢未保存编辑）；回 eda-build 重加导线并保存，save 后再导出 |
 | 想导出 `.eprj3` 但切换模式被拒 | ONLINE 模式 `mode switch` 锁死（`MODE_SWITCH_LOCKED`）；ONLINE 交付用 `.epro2`，切 HALF_OFFLINE 后工程直接落盘 `.eprj3` 文件夹 |
+| DRC 报某器件 `MISSDEVICE / MISSFOOTPRINT / ATTRMATCHCODE` | 该器件被 `update(properties=…)` 改过属性导致会话内失绑 → `sch_SourcePrimitiveComponent.replace({..., libraryUuid:'0819f05c4eef4c71ace90d822a990e87', name:'<器件库名>'})` 从系统库重绑（C1 v3 的 SW1 实测） |
+| 电源类芯片外围是"每脚 stub+标签" | 不合 sch-style §2：DC-DC/电池管理/LDO 等要照数据手册典型应用电路**直连**成参考电路块（只有 MCU 允许每脚标签）→ 回 eda-build 改直连 |
 | 网表读到的仍是旧值 | 补 `waitForAllDocsConsistent` 后重读 |
 | 网表出现 `$1Nxx` 自动网名 / DRC `SHOWDANDLING` | 导线 net 名为空或漏名（多段转角/汇流处断开）→ 回 eda-build 把所有导线补回 net 名（不显示文字用 `updateNetLabel` 移页外） |
 | DRC `NETOBJECTONGRID`（warn） | 导线端点/标签坐标不在 10 网格上 → 调到 10 的倍数（改完重跑 DRC） |
@@ -99,6 +101,7 @@ description: >-
 
 - [ ] DRC error = 0 或有逐条说明
 - [ ] 网表逐引脚核对通过（不是只看有输出）
+- [ ] 目视核对 sch-style：MCU 以外芯片（DC-DC/电池管理/LDO/运放等）与外围件**导线直连**、布局与数据手册典型应用电路一致，无"每脚标签"；电源/地为符号；位号+值无重叠
 - [ ] 交付物齐全：网表 / BOM / PNG / 工程包 / run.log
 - [ ] `.epru` 通过 `format validate`，或 `SCHEMA_REQUIRED` 已定位为平台 no-connect 字段精简并写明
 - [ ] SPEC 关键参数对照齐全率 100%
