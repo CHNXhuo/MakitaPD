@@ -12,9 +12,9 @@
 
 ```
 用户一句话需求
-  → power-spec     规格拆解 + 拓扑判断 + 参数计算 → SPEC.md
-  → bom-reuse      旧 BOM 解析 + 四类复用匹配 → REUSE.md（可选）
-  → eda-build      编排 easyeda-cli：建工程 → 放元件 → 连网络 → 存盘
+  → align-first    复述需求 + 待确认项，确认后再动手
+  → power-spec     规格拆解 + 拓扑判断 + 参数计算 + 器件选型/旧 BOM 复用 + 落地指导 → SPEC.md + BOM.md/bom.csv
+  → eda-build      按 sch-style 绘制规范编排 easyeda-cli：建工程 → 放元件 → 连网络 → 存盘
   → eda-verify     ERC/DRC → 导出 → 对照规格 → 不通过则增量改
   → record_case.sh 全程自动留证
 ```
@@ -23,9 +23,10 @@
 
 | Skill | 职责 | 输入 | 输出 | 为什么独立 |
 |---|---|---|---|---|
-| `power-spec` | 需求→规格 | 一句话 | SPEC.md | 拓扑判断是通用电学规则，换个需求照样算 |
-| `bom-reuse` | 存量复用 | 旧 BOM + SPEC | REUSE.md | 通用表格解析 + 参数匹配，不限项目 |
-| `eda-build` | 工程构建 | SPEC.md | .eprj3 | 只依赖规格，编排官方 CLI |
+| `align-first` | 前置门禁 | 用户原话 | 对齐结论 | 先复述再动手，防理解偏差返工 |
+| `power-spec` | 需求→规格→选型→指导 | 一句话 + 任意旧 BOM | SPEC.md + BOM.md | 拓扑判断是通用电学规则；旧 BOM 复用只是选型输入之一 |
+| `sch-style` | 原理图绘制规范 | 规则（被 eda-build 引用） | 规范页 | IEC/GB 图形符号 + 成图风格，可复用 |
+| `eda-build` | 工程构建 | SPEC.md + BOM.md | .eprj3 | 只依赖规格，编排官方 CLI |
 | `eda-verify` | 校验复验 | .eprj3 + SPEC | VERIFY.md | 通用 ERC/DRC + 对照流程 |
 
 **依赖方向**：单向（spec → reuse → build → verify），无环，任一 Skill 可单独替换升级。

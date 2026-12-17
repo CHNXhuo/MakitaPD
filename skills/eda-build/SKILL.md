@@ -21,6 +21,7 @@ description: >-
 - 官方 `easyeda-cli` skill（已安装在 `~/.workbuddy/skills/easyeda-cli`）
 - 嘉立创EDA专业版桌面客户端 v4.1.128+（v41.2.1 旧版无 CLI），GUI 已开、已登录
 - 本仓库 `scripts/record_case.sh`（清环境变量 + 自动留证）
+- `skills/sch-style/SKILL.md`（绘制规范：电源/地符号、网络标签、网格分区、文字防重叠；放元件/连线/导出前必读）
 
 ## 实测调用顺序（C1 实测通过，2026-12-17）
 
@@ -41,11 +42,18 @@ description: >-
      projectId, schematicName, pageName, libraryUuid, name, subPartName,
      designator, x, y, rotation
    })
-5. 连网络：
+5. 连网络（严格执行 skills/sch-style/SKILL.md）：
    sch_SourcePrimitiveComponent.get({..., designator}) → 读回每个 pin 的绝对坐标 (pin.x, pin.y)
-   每个要连的 pin 往外画 15 单位短导线（stub），并直接带 net 名：
-   sch_SourcePrimitiveWire.add({..., line:[[x,y],[ex,ey]], net:'NETNAME'})
-   不同 net 的 stub 端点不得重合（先算碰撞；C1 就撞过一对，缩短后避开）
+   a) 电源/地一律用电源符号（addNetFlag），不用网络标签：
+      GND→Ground 地(G)；AGND→AnalogGround 模拟地(A)；PGND/机壳地→ProtectGround 保护地(P)；
+      VCC/+5V/VBUS/VOUT→Power（net 写实际网名）
+      sch_SourcePrimitiveComponent.addNetFlag({projectId,schematicName,pageName,type,net,x,y,rotation:0})
+   b) 跨块信号：引脚短 stub(10–15) + 网络标签（sch_SourcePrimitiveWire.add({line,net}) 或 addNetLabel）；
+      不拉长线；未命名局部节点可不标；Type-C SHIELD→GND
+   c) 单点接地（AGND—0Ω—GND、PGND—磁珠—GND 等）必须显式画出；未用引脚设 no-connect
+   d) 不同 net 的 stub 端点不得重合（先算碰撞；C1 就撞过一对，缩短后避开）
+   e) 布局按 sch-style：功能分区（左输入/保护→中控制→右功率/输出）、间距≥100、
+      位号+值双显示且不重叠、多页按功能分、标题栏填全
 6. 校验前必须先开文档：
    DMT_EditorControl.openDocument(documentUuid)
    DMT_EditorControl.waitForDocumentReady(documentUuid, 20000)
@@ -111,4 +119,5 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 - [ ] 交付物齐全（网表/BOM/原理图/工程包/源码校验 ok:true）
 - [ ] 关会话前已 `sch_Document.save()` 且重取网表确认 net 非空（不能只看元件数）
 - [ ] 会话已正确关闭（无残留 CLI 窗口）
-- [ ] 已知瑕疵：C1 的 PNG 有标签重叠（元件间距偏小，纯视觉，不影响电气）；布局建议元件间距 ≥80、标签朝外
+- [ ] 导出 PNG 复核（对照 sch-style）：电源/地均为符号、network label 不压器件、位号+值无重叠、功能分区/标题栏齐全
+- [ ] 已知瑕疵：C1 是 sch-style 定稿前的产物（GND/电源用 stub+net 充当、标签重叠）；重画/新案例必须按 sch-style

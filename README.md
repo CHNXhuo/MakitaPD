@@ -3,7 +3,7 @@
 > **嘉立创EDA AI 硬件工具生态热身赛 · AI Agent 赛道参赛作品**
 > 话题：`#嘉立创EDA AI生态热身赛`
 
-**参赛成果（本体）**：一套**可独立运行、可复用、跨工程通用**的电源设计 AI 工作流——4 个 Skill + CLI 编排脚本 + 测试框架。输入一句自然语言电源需求，自动跑完「规格拆解 → 拓扑判断 → 选型与存量复用 → 参数计算 → 调用嘉立创 EDA 建工程/连线/DRC → 导出网表 BOM → 逐项复验」，产出可编辑、可核验、可打样的原生 `.eprj3` 工程。
+**参赛成果（本体）**：一套**可独立运行、可复用、跨工程通用**的电源设计 AI 工作流——5 个 Skill + CLI 编排脚本 + 测试框架。输入一句自然语言电源需求，自动跑完「规格拆解 → 拓扑判断 → 选型与存量复用 → 参数计算 → 调用嘉立创 EDA 建工程/连线/DRC → 导出网表 BOM → 逐项复验」，产出可编辑、可核验、可打样的原生 `.eprj3` 工程。
 
 **MakitaPD（验证案例之一）**：牧田 21V 5S2P 电池取电、100W PD 输入 / 140W PD 输出的双向充电宝——它只是用来**证明本工作流能力**的 3 个跨规格验证案例之一，**不是参赛作品本体**。
 
@@ -20,12 +20,13 @@
 
 工作流不产出"某块板"，而是产出"**把任意电源需求变成工程**"的能力。板子只是能力的证明。
 
-## 核心：4 个可独立运行的 Skill
+## 核心：5 个可独立运行的 Skill
 
 | Skill | 职责 | 输入 → 输出 | 通用性 |
 |---|---|---|---|
-| [`power-spec`](skills/power-spec/SKILL.md) | 需求→结构化规格 + 拓扑判断 + 参数计算 | 一句话需求 → `SPEC.md` | 按电压关系判定升降压，适用任意电池/功率 |
-| [`bom-reuse`](skills/bom-reuse/SKILL.md) | 解析已有 BOM(xlsx/csv)→匹配可复用器件 | 旧 BOM + 规格 → 复用清单 | 通用 BOM 解析器，不限于本项目 |
+| [`power-spec`](skills/power-spec/SKILL.md) | 需求对齐 → 规格/拓扑/计算 + **器件选型与旧 BOM 复用** + 项目落地指导 | 一句话需求 + 旧 BOM → `SPEC.md` + `BOM.md/bom.csv` | 任意电池/功率；用户任意旧 BOM 可复用 |
+| [`align-first`](skills/align-first/SKILL.md) | 前置门禁：复述需求 + 待确认项，确认后再动手 | 用户原话 → 对齐结论 | 所有实现类任务通用 |
+| [`sch-style`](skills/sch-style/SKILL.md) | 原理图绘制规范：电源/地符号、网络标签、网格分区、文字防重叠 | 规则（被 `eda-build` 引用） | IEC/GB 图形符号 + 项目成图风格 |
 | [`eda-build`](skills/eda-build/SKILL.md) | 编排 easyeda-cli 建工程/放元件/连网络 | `SPEC.md` → `.eprj3` | 封装 CLI 调用，适用任意工程 |
 | [`eda-verify`](skills/eda-verify/SKILL.md) | ERC/DRC/网表/BOM 一致性复验 + 增量改版 | `.eprj3` → 验证报告 | 通用校验流程 |
 
@@ -47,8 +48,7 @@ AI 驱动 EDA 的每一步都走可审计的 CLI 调用，流程与异常处理�
 
 ```
 一句话需求
-  → power-spec（规格/拓扑）
-  → bom-reuse（可选，存量复用）
+  → power-spec（规格/拓扑/计算/选型与旧 BOM 复用）
   → eda-build：doctor → open → doc api/invoke → 存盘
   → eda-verify：DRC/网表/BOM → 对照规格 → 不通过则增量改
   → record_case.sh 自动留证（时间戳+模型+命令+输出+PASS/FAIL）
@@ -92,7 +92,7 @@ AI 驱动 EDA 的每一步都走可审计的 CLI 调用，流程与异常处理�
 # 2. 验证环境（本脚本内置清 ELECTRON_RUN_AS_NODE / NODE_OPTIONS）
 CLI="/e/apps/lceda-pro/lceda-pro.exe"
 bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":true' -- "$CLI" doctor
-# 3. 按 skills/ 下的 SKILL.md 依次运行 power-spec → bom-reuse → eda-build → eda-verify
+# 3. 按 skills/ 下的 SKILL.md 运行：align-first → power-spec → eda-build(引用 sch-style) → eda-verify
 ```
 
 ## 仓库结构
@@ -106,10 +106,12 @@ bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":
 │   ├── ACCEPTANCE.md                # 量化验收表
 │   ├── ENV_SETUP.md                 # 环境安装与排障
 │   └── VIDEO_SCRIPT.md              # 演示视频脚本
-├── skills/                          # 4 个可独立运行的 Skill（作品本体）
-│   ├── power-spec/SKILL.md
-│   ├── bom-reuse/SKILL.md
-│   ├── eda-build/SKILL.md
+├── skills/                          # 5 个可独立运行的 Skill（作品本体）
+│   ├── power-spec/SKILL.md          # 规格/拓扑/计算 + 选型/旧BOM复用/落地指导
+│   │   └── references/makitaPD140-brief.md  # 起点讨论记录样例（5S2P→100W入/140W出）
+│   ├── align-first/SKILL.md         # 先复述对齐，确认后再动手
+│   ├── sch-style/SKILL.md           # 原理图绘制规范（电源/地符号/网络标签/防重叠）
+│   ├── eda-build/SKILL.md           # 编排 easyeda-cli（引用 sch-style）
 │   └── eda-verify/SKILL.md
 ├── tests/                           # 跨规格验证案例
 │   ├── case1_1s_5v2a/

@@ -7,9 +7,9 @@
 ```
 用户自然语言需求
     │
-    ├─[power-spec]─ 规格拆解 + 拓扑判断 + 参数计算 → SPEC.md
+    ├─[align-first]─ 复述需求 + 待确认项，等确认
     │
-    ├─[bom-reuse]（可选）─ 读旧 BOM → 复用清单 REUSE.md
+    ├─[power-spec]─ 规格拆解 + 拓扑判断 + 参数计算 + 选型/旧 BOM 复用 → SPEC.md + BOM.md
     │
     ├─[eda-build]─
     │    ① doctor            探测 bridge（connected/versionMatch）

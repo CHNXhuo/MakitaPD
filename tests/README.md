@@ -1,6 +1,6 @@
 # 跨规格验证案例集
 
-本目录用**同一套 Skill**（power-spec / bom-reuse / eda-build / eda-verify）跑三种不同电池规格与功率需求，证明工作流的**通用性与跨工程复用能力**——这是本作品区别于"单一硬件设计"的核心证据。
+本目录用**同一套 Skill**（align-first / power-spec / sch-style / eda-build / eda-verify）跑三种不同电池规格与功率需求，证明工作流的**通用性与跨工程复用能力**——这是本作品区别于"单一硬件设计"的核心证据。
 
 ## 三案例对照
 
