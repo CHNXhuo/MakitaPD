@@ -1,47 +1,47 @@
 {
     "version": "2.0.0",
-    "projectId": "66841e313a21484c8007b902669417dd",
+    "projectId": "5cd1f7c0a05b2de3600c4baa9c1b355df036058cf06c789ac7d6ab306acf6060",
     "components": {
         "gge1": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "d296cf8f7176f2a1",
-                "Footprint": "3307200a68bfa4fb",
+                "Device": "9a8778b6f607eb99",
+                "Footprint": "594890b8b42149a8",
                 "PCB Layer": "Default",
-                "Symbol": "55ed3fb8042163a4",
+                "Symbol": "200b5214697003c9",
                 "Designator": "U1",
-                "Channel ID": "$1I2",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "工作电压:4.65V~5.5V;最大充电电流:2.1A;电池类型:锂电池;电池节数:1;",
-                "Name": "={Manufacturer Part}",
-                "Features": "过放保护；恒流充电；自动再充电；充电终止；短路保护；过压保护；过充保护；涓流充电；过流保护；欠压锁定",
-                "Interface": "I2C",
-                "Balance Current": "-",
-                "Supply Current (Iq)": "100uA",
-                "0V Battery Charge": "不支持",
-                "Battery Temperature Detection": "不支持",
-                "Operating Temperature": "0℃~+70℃",
-                "Number of Cells": "1",
-                "Type of Battery": "锂电池",
-                "End-Off Voltage": "3V",
-                "Charging Saturation Voltage": "4.2V",
-                "Charge Current - Max": "2.1A",
-                "Voltage - Supply": "4.65V~5.5V",
-                "The Chip Type": "充电芯片；保护芯片",
-                "3D Model Transform": "240.157,192.913,0,90,0,0,0,0,0",
-                "3D Model Title": "ESOP-8_L4.9-W3.9-H1.6-LS6.0-P1.27",
-                "3D Model": "d3e00daa36c445139c055a3b9efb85d2",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/IP5306/193089.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "ESOP-8",
-                "Manufacturer Part": "IP5306",
-                "Manufacturer": "INJOINIC(英集芯)",
-                "Supplier Part": "C181692",
-                "LCSC Part Name": "集成2.1A充电器和2.1A放电器的移动电源系统级芯片",
                 "Unique ID": "gge1",
+                "LCSC Part Name": "集成2.1A充电器和2.1A放电器的移动电源系统级芯片",
+                "Supplier Part": "C181692",
+                "Manufacturer": "INJOINIC(英集芯)",
+                "Manufacturer Part": "IP5306",
+                "Supplier Footprint": "ESOP-8",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/IP5306/193089.html",
+                "Supplier": "LCSC",
+                "3D Model": "d3e00daa36c445139c055a3b9efb85d2",
+                "3D Model Title": "ESOP-8_L4.9-W3.9-H1.6-LS6.0-P1.27",
+                "3D Model Transform": "240.157,192.913,0,90,0,0,0,0,0",
+                "The Chip Type": "充电芯片；保护芯片",
+                "Voltage - Supply": "4.65V~5.5V",
+                "Charge Current - Max": "2.1A",
+                "Charging Saturation Voltage": "4.2V",
+                "End-Off Voltage": "3V",
+                "Type of Battery": "锂电池",
+                "Number of Cells": "1",
+                "Operating Temperature": "0℃~+70℃",
+                "Battery Temperature Detection": "不支持",
+                "0V Battery Charge": "不支持",
+                "Supply Current (Iq)": "100uA",
+                "Balance Current": "-",
+                "Interface": "I2C",
+                "Features": "过放保护；恒流充电；自动再充电；充电终止；短路保护；过压保护；过充保护；涓流充电；过流保护；欠压锁定",
+                "Name": "={Manufacturer Part}",
+                "Description": "工作电压:4.65V~5.5V;最大充电电流:2.1A;电池类型:锂电池;电池节数:1;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I11",
                 "DeviceName": "IP5306",
                 "FootprintName": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
             },
@@ -146,879 +146,42 @@
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "cf1f3acc1ba3d9a7",
-                "Footprint": "9e46f4f7d46471ff",
+                "Device": "6e3a2501668a047c",
+                "Footprint": "3fbe926b29456690",
                 "PCB Layer": "Default",
-                "Symbol": "7f93723c56115b80",
-                "Designator": "R1",
-                "Channel ID": "$1I3",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
-                "Name": "={Value}",
-                "Operating Temperature": "-55℃~+155℃",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Voltage-Supply(Max)": "75V",
-                "Power(Watts)": "100mW",
-                "Tolerance": "±1%",
-                "Value": "1kΩ",
-                "Type": "厚膜电阻",
-                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
-                "3D Model Title": "R0603",
-                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "0603WAF1001T5E",
-                "Manufacturer": "UNI-ROYAL(厚声)",
-                "Supplier Part": "C21190",
-                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
-                "Unique ID": "gge2",
-                "DeviceName": "0603WAF1001T5E",
-                "FootprintName": "R0603"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "LED1",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "LED1_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge3": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "cf1f3acc1ba3d9a7",
-                "Footprint": "9e46f4f7d46471ff",
-                "PCB Layer": "Default",
-                "Symbol": "7f93723c56115b80",
-                "Designator": "R2",
-                "Channel ID": "$1I4",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
-                "Name": "={Value}",
-                "Operating Temperature": "-55℃~+155℃",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Voltage-Supply(Max)": "75V",
-                "Power(Watts)": "100mW",
-                "Tolerance": "±1%",
-                "Value": "1kΩ",
-                "Type": "厚膜电阻",
-                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
-                "3D Model Title": "R0603",
-                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "0603WAF1001T5E",
-                "Manufacturer": "UNI-ROYAL(厚声)",
-                "Supplier Part": "C21190",
-                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
-                "Unique ID": "gge3",
-                "DeviceName": "0603WAF1001T5E",
-                "FootprintName": "R0603"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "LED2",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "LED2_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge4": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "cf1f3acc1ba3d9a7",
-                "Footprint": "9e46f4f7d46471ff",
-                "PCB Layer": "Default",
-                "Symbol": "7f93723c56115b80",
-                "Designator": "R3",
-                "Channel ID": "$1I5",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
-                "Name": "={Value}",
-                "Operating Temperature": "-55℃~+155℃",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Voltage-Supply(Max)": "75V",
-                "Power(Watts)": "100mW",
-                "Tolerance": "±1%",
-                "Value": "1kΩ",
-                "Type": "厚膜电阻",
-                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
-                "3D Model Title": "R0603",
-                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "0603WAF1001T5E",
-                "Manufacturer": "UNI-ROYAL(厚声)",
-                "Supplier Part": "C21190",
-                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
-                "Unique ID": "gge4",
-                "DeviceName": "0603WAF1001T5E",
-                "FootprintName": "R0603"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "LED3",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "LED3_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge5": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "e84fe61e6b8e989e",
-                "Footprint": "b65dc9fe9c520a25",
-                "PCB Layer": "Default",
-                "Symbol": "50b1c463574cbbd1",
-                "Designator": "R4",
-                "Channel ID": "$1I6",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;",
-                "Name": "={Value}",
-                "Operating Temperature": "-55℃~+155℃",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Voltage-Supply(Max)": "150V",
-                "Power(Watts)": "125mW",
-                "Tolerance": "±5%",
-                "Value": "5.1kΩ",
-                "Type": "厚膜电阻",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
-                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
-                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/FRC0805J512TS/3267229.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "0805",
-                "Manufacturer Part": "FRC0805J512TS",
-                "Manufacturer": "FOJAN(富捷)",
-                "Supplier Part": "C2930296",
-                "LCSC Part Name": "厚膜电阻 5.1kΩ ±5% 125mW",
-                "Unique ID": "gge5",
-                "DeviceName": "FRC0805J512TS",
-                "FootprintName": "R0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "CC1",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge6": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "e84fe61e6b8e989e",
-                "Footprint": "b65dc9fe9c520a25",
-                "PCB Layer": "Default",
-                "Symbol": "50b1c463574cbbd1",
-                "Designator": "R5",
-                "Channel ID": "$1I7",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;",
-                "Name": "={Value}",
-                "Operating Temperature": "-55℃~+155℃",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Voltage-Supply(Max)": "150V",
-                "Power(Watts)": "125mW",
-                "Tolerance": "±5%",
-                "Value": "5.1kΩ",
-                "Type": "厚膜电阻",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
-                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
-                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/FRC0805J512TS/3267229.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "0805",
-                "Manufacturer Part": "FRC0805J512TS",
-                "Manufacturer": "FOJAN(富捷)",
-                "Supplier Part": "C2930296",
-                "LCSC Part Name": "厚膜电阻 5.1kΩ ±5% 125mW",
-                "Unique ID": "gge6",
-                "DeviceName": "FRC0805J512TS",
-                "FootprintName": "R0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "CC2",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge7": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "252ba62ce34e6d59",
-                "Footprint": "0a778da33f11f284",
-                "PCB Layer": "Default",
-                "Symbol": "a04e2acdea544e4c",
-                "Designator": "D1",
-                "Channel ID": "$1I8",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-40℃~+85℃",
-                "Mounting Style": "-",
-                "Viewing Angle": "120°",
-                "Luminous Intensity": "300mcd",
-                "Color Temperature": "-",
-                "Lens Color": "无色透明透镜",
-                "Diode Configuration": "独立二极管",
-                "Peak Wavelength": "645nm",
-                "Wavelength - Dominant": "615nm~630nm",
-                "Forward Current": "20mA",
-                "Power(Watts)": "40mW",
-                "Voltage - Forward(Vf)": "1.8V~2.4V",
-                "Illumination Color": "红色",
-                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
-                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
-                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
-                "3D Model": "866a33bb88064d05820867a448e6f5fc",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "KT-0603R",
-                "Manufacturer": "KENTO",
-                "Supplier Part": "C2286",
-                "LCSC Part Name": "0603 红灯 高亮",
-                "Unique ID": "gge7",
-                "DeviceName": "KT-0603R",
-                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "A",
-                    "number": "1",
-                    "net": "LED1_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "K",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge8": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "252ba62ce34e6d59",
-                "Footprint": "0a778da33f11f284",
-                "PCB Layer": "Default",
-                "Symbol": "a04e2acdea544e4c",
-                "Designator": "D2",
-                "Channel ID": "$1I9",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-40℃~+85℃",
-                "Mounting Style": "-",
-                "Viewing Angle": "120°",
-                "Luminous Intensity": "300mcd",
-                "Color Temperature": "-",
-                "Lens Color": "无色透明透镜",
-                "Diode Configuration": "独立二极管",
-                "Peak Wavelength": "645nm",
-                "Wavelength - Dominant": "615nm~630nm",
-                "Forward Current": "20mA",
-                "Power(Watts)": "40mW",
-                "Voltage - Forward(Vf)": "1.8V~2.4V",
-                "Illumination Color": "红色",
-                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
-                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
-                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
-                "3D Model": "866a33bb88064d05820867a448e6f5fc",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "KT-0603R",
-                "Manufacturer": "KENTO",
-                "Supplier Part": "C2286",
-                "LCSC Part Name": "0603 红灯 高亮",
-                "Unique ID": "gge8",
-                "DeviceName": "KT-0603R",
-                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "A",
-                    "number": "1",
-                    "net": "LED2_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "K",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge9": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "252ba62ce34e6d59",
-                "Footprint": "0a778da33f11f284",
-                "PCB Layer": "Default",
-                "Symbol": "a04e2acdea544e4c",
-                "Designator": "D3",
-                "Channel ID": "$1I10",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-40℃~+85℃",
-                "Mounting Style": "-",
-                "Viewing Angle": "120°",
-                "Luminous Intensity": "300mcd",
-                "Color Temperature": "-",
-                "Lens Color": "无色透明透镜",
-                "Diode Configuration": "独立二极管",
-                "Peak Wavelength": "645nm",
-                "Wavelength - Dominant": "615nm~630nm",
-                "Forward Current": "20mA",
-                "Power(Watts)": "40mW",
-                "Voltage - Forward(Vf)": "1.8V~2.4V",
-                "Illumination Color": "红色",
-                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
-                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
-                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
-                "3D Model": "866a33bb88064d05820867a448e6f5fc",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0603",
-                "Manufacturer Part": "KT-0603R",
-                "Manufacturer": "KENTO",
-                "Supplier Part": "C2286",
-                "LCSC Part Name": "0603 红灯 高亮",
-                "Unique ID": "gge9",
-                "DeviceName": "KT-0603R",
-                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "A",
-                    "number": "1",
-                    "net": "LED3_AN",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "K",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge10": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "99869d0fab103fbc",
-                "Footprint": "11b596d32fdc8fb7",
-                "PCB Layer": "Default",
-                "Symbol": "89b3c1220497dc28",
-                "Designator": "L1",
-                "Channel ID": "$1I11",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电感值:1uH;精度:±20%;额定电流:2.15A;饱和电流(Isat):4.78A;类型:磁胶屏蔽绕线电感;",
-                "Name": "={Value}",
-                "Ratings": "-",
-                "Type": "磁胶屏蔽绕线电感",
-                "DC Resistance (DCR)": "38mΩ",
-                "Saturation Current (Isat)": "4.78A",
-                "Rated Current": "2.15A",
-                "Tolerance": "±20%",
-                "Value": "1uH",
-                "Supplier": "LCSC",
-                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230530/A928E36C9C0D5568E2FD40B807FF4643.pdf",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "SMD,4x4mm",
-                "Manufacturer Part": "APSWPA4020S1R0MTF",
-                "Manufacturer": "APV(爱普微)",
-                "Supplier Part": "C5363838",
-                "LCSC Part Name": "1uH ±20% 4.78A",
-                "Unique ID": "gge10",
-                "DeviceName": "APSWPA4020S1R0MTF",
-                "FootprintName": "IND-SMD_L4.0-W4.0_APSWPA4020"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "SW",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "BAT",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge11": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "f1fe6520dcd93d69",
-                "Footprint": "fd04a0aecb56b01e",
-                "PCB Layer": "Default",
-                "Symbol": "b272d38d0be6710f",
-                "Designator": "C1",
-                "Channel ID": "$1I12",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
-                "Name": "={Value}",
-                "Temperature Coefficient": "X5R",
-                "Voltage Rating": "25V",
-                "Tolerance": "±10%",
-                "Value": "10uF",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
-                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
-                "3D Model": "1ba041120af144c991958decab20d241",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0805",
-                "Manufacturer Part": "CL21A106KAYNNNE",
-                "Manufacturer": "SAMSUNG(三星)",
-                "Supplier Part": "C15850",
-                "LCSC Part Name": "10uF ±10% 25V",
-                "Unique ID": "gge11",
-                "DeviceName": "CL21A106KAYNNNE_C15850",
-                "FootprintName": "C0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "VBUS",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge12": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "f1fe6520dcd93d69",
-                "Footprint": "fd04a0aecb56b01e",
-                "PCB Layer": "Default",
-                "Symbol": "b272d38d0be6710f",
-                "Designator": "C2",
-                "Channel ID": "$1I13",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
-                "Name": "={Value}",
-                "Temperature Coefficient": "X5R",
-                "Voltage Rating": "25V",
-                "Tolerance": "±10%",
-                "Value": "10uF",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
-                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
-                "3D Model": "1ba041120af144c991958decab20d241",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0805",
-                "Manufacturer Part": "CL21A106KAYNNNE",
-                "Manufacturer": "SAMSUNG(三星)",
-                "Supplier Part": "C15850",
-                "LCSC Part Name": "10uF ±10% 25V",
-                "Unique ID": "gge12",
-                "DeviceName": "CL21A106KAYNNNE_C15850",
-                "FootprintName": "C0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "BAT",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge13": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "f1fe6520dcd93d69",
-                "Footprint": "fd04a0aecb56b01e",
-                "PCB Layer": "Default",
-                "Symbol": "b272d38d0be6710f",
-                "Designator": "C3",
-                "Channel ID": "$1I14",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
-                "Name": "={Value}",
-                "Temperature Coefficient": "X5R",
-                "Voltage Rating": "25V",
-                "Tolerance": "±10%",
-                "Value": "10uF",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
-                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
-                "3D Model": "1ba041120af144c991958decab20d241",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
-                "JLCPCB Part Class": "Basic Part",
-                "Supplier Footprint": "0805",
-                "Manufacturer Part": "CL21A106KAYNNNE",
-                "Manufacturer": "SAMSUNG(三星)",
-                "Supplier Part": "C15850",
-                "LCSC Part Name": "10uF ±10% 25V",
-                "Unique ID": "gge13",
-                "DeviceName": "CL21A106KAYNNNE_C15850",
-                "FootprintName": "C0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "VOUT",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge14": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "41e942225a412b7b",
-                "Footprint": "810138928fd3825f",
-                "PCB Layer": "Default",
-                "Symbol": "cf72b7cf063ec2f1",
-                "Designator": "SW1",
-                "Channel ID": "$1I15",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "电路结构:单刀单掷;按钮形状:矩形按钮;作用力:2.6N;安装方式:立贴;开关长度:6mm;开关宽度:3.6mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:5万次;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-30℃~+85℃",
-                "Life": "5万次",
-                "Termination Style": "-",
-                "IP Rating": "-",
-                "With Lamp": "无",
-                "Actuator/Cap Color": "-",
-                "Voltage Rating": "12V",
-                "Contact Current": "50mA",
-                "with Bracket": "不带支架",
-                "Switch Height": "2.5mm",
-                "Width": "3.6mm",
-                "Length": "6mm",
-                "Mounting Type": "立贴",
-                "Operating Force": "2.6N",
-                "Actuator Style": "矩形按钮",
-                "Circuit": "单刀单掷",
-                "3D Model Transform": "315.232,145.669,0,0,0,0,0,0,0",
-                "3D Model Title": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W",
-                "3D Model": "0fd6340cfb7d45bfbbb5f8576d023f85",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/TS-1101-C-W/300030.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "SMD,6x3.6mm",
-                "Manufacturer Part": "TS-1101-C-W",
-                "Manufacturer": "XKB Connection(中国星坤)",
-                "Supplier Part": "C318938",
-                "LCSC Part Name": "6*3.6*2.5mm 立贴 轻触开关",
-                "Unique ID": "gge14",
-                "DeviceName": "TS-1101-C-W",
-                "FootprintName": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "KEY",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge15": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "72b8a49f3c086928",
-                "Footprint": "98670b6f4e5ea59b",
-                "PCB Layer": "Default",
-                "Symbol": "6f64b2910b573282",
+                "Symbol": "e1c2c12c83babba0",
                 "Designator": "J1",
-                "Channel ID": "$1I16",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:3A;工作温度:-25℃~+85℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-25℃~+85℃",
-                "Detection color": "黑色",
-                "Length": "7.35mm",
-                "Center Height": "-",
-                "Supplementary Features": "-",
-                "Connect-Disconnect Life": "1万次",
-                "Voltage Rating": "5V",
-                "Current Rating-Power": "3A",
-                "Number of Ports": "1",
-                "Number of Contacts": "16P",
-                "Mounting Type": "卧贴",
-                "Gender": "母",
-                "Protocol Standard": "-",
-                "Connector Type": "Type-C",
-                "3D Model Transform": "351.9678,311.023,0,180,0,0,0,-41.85,-39.37",
-                "3D Model Title": "USB-C-SMD_TYPE-C16PIN",
-                "3D Model": "d6783d3a2268456b863f42d3286191d0",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C16PIN/372551.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "SMD",
-                "Manufacturer Part": "TYPE-C16PIN",
-                "Manufacturer": "SHOU HAN(首韩)",
-                "Supplier Part": "C393939",
+                "Unique ID": "gge2",
                 "LCSC Part Name": "Type-C 母 卧贴",
-                "Unique ID": "gge15",
+                "Supplier Part": "C393939",
+                "Manufacturer": "SHOU HAN(首韩)",
+                "Manufacturer Part": "TYPE-C16PIN",
+                "Supplier Footprint": "SMD",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C16PIN/372551.html",
+                "Supplier": "LCSC",
+                "3D Model": "d6783d3a2268456b863f42d3286191d0",
+                "3D Model Title": "USB-C-SMD_TYPE-C16PIN",
+                "3D Model Transform": "351.9678,311.023,0,180,0,0,0,-41.85,-39.37",
+                "Connector Type": "Type-C",
+                "Protocol Standard": "-",
+                "Gender": "母",
+                "Mounting Type": "卧贴",
+                "Number of Contacts": "16P",
+                "Number of Ports": "1",
+                "Current Rating-Power": "3A",
+                "Voltage Rating": "5V",
+                "Connect-Disconnect Life": "1万次",
+                "Supplementary Features": "-",
+                "Center Height": "-",
+                "Length": "7.35mm",
+                "Detection color": "黑色",
+                "Operating Temperature": "-25℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:3A;工作温度:-25℃~+85℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I12",
                 "DeviceName": "TYPE-C16PIN",
                 "FootprintName": "USB-C-SMD_TYPE-C16PIN"
             },
@@ -1189,46 +352,484 @@
                 }
             }
         },
-        "gge16": {
+        "gge3": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "d191d173bcf68d3b",
-                "Footprint": "106dafb9d3e2956a",
+                "Device": "cfd61809792ff9ab",
+                "Footprint": "5eaa2eeb5c229ac6",
                 "PCB Layer": "Default",
-                "Symbol": "ffb050de72857dce",
-                "Designator": "J2",
-                "Channel ID": "$1I17",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-40℃~+105℃",
-                "Contact Plating": "金",
-                "Contact Material": "黄铜",
-                "Insulation Height": "8.5mm",
-                "Holes Direction": "侧面",
-                "Voltage Rating (Max)": "-",
-                "Current Rating": "3A",
-                "Number of Positions": "2P",
-                "Number of Rows": "单排",
-                "Mounting Type": "弯插",
-                "Circular Hole / Square Hole": "方孔",
-                "Row Spacing": "-",
-                "Pitch": "2.54mm",
-                "Holes Structure": "1x2P",
-                "3D Model Transform": "216.1413,399.6055,0,0,0,0,0,-192.913,-122.047",
-                "3D Model Title": "HDR-TH_2P-P2.54-H-F-W10.0-N",
-                "3D Model": "a255c5a44f784c7a8d1e9bc183a6e44e",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/KH-2.54FH90-1X2P-H8.5/3278200.html",
+                "Symbol": "d8d0b8c7aa8ed1e0",
+                "Designator": "R4",
+                "Unique ID": "gge3",
+                "LCSC Part Name": "厚膜电阻 5.1kΩ ±5% 125mW",
+                "Supplier Part": "C2930296",
+                "Manufacturer": "FOJAN(富捷)",
+                "Manufacturer Part": "FRC0805J512TS",
+                "Supplier Footprint": "0805",
                 "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "弯插,P=2.54mm",
-                "Manufacturer Part": "KH-2.54FH90-1X2P-H8.5",
-                "Manufacturer": "kinghelm(金航标)",
-                "Supplier Part": "C2932679",
+                "Datasheet": "https://item.szlcsc.com/datasheet/FRC0805J512TS/3267229.html",
+                "Supplier": "LCSC",
+                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
+                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
+                "Type": "厚膜电阻",
+                "Value": "5.1kΩ",
+                "Tolerance": "±5%",
+                "Power(Watts)": "125mW",
+                "Voltage-Supply(Max)": "150V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I13",
+                "DeviceName": "FRC0805J512TS",
+                "FootprintName": "R0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "CC1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "cfd61809792ff9ab",
+                "Footprint": "5eaa2eeb5c229ac6",
+                "PCB Layer": "Default",
+                "Symbol": "d8d0b8c7aa8ed1e0",
+                "Designator": "R5",
+                "Unique ID": "gge4",
+                "LCSC Part Name": "厚膜电阻 5.1kΩ ±5% 125mW",
+                "Supplier Part": "C2930296",
+                "Manufacturer": "FOJAN(富捷)",
+                "Manufacturer Part": "FRC0805J512TS",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/FRC0805J512TS/3267229.html",
+                "Supplier": "LCSC",
+                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
+                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
+                "Type": "厚膜电阻",
+                "Value": "5.1kΩ",
+                "Tolerance": "±5%",
+                "Power(Watts)": "125mW",
+                "Voltage-Supply(Max)": "150V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I14",
+                "DeviceName": "FRC0805J512TS",
+                "FootprintName": "R0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "CC2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "53448c00ac2a3a67",
+                "Footprint": "2ec1e169c7f46fe4",
+                "PCB Layer": "Default",
+                "Symbol": "c93b28cecbb7b6d2",
+                "Designator": "C1",
+                "Unique ID": "gge5",
+                "LCSC Part Name": "10uF ±10% 25V",
+                "Supplier Part": "C15850",
+                "Manufacturer": "SAMSUNG(三星)",
+                "Manufacturer Part": "CL21A106KAYNNNE",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
+                "Supplier": "LCSC",
+                "3D Model": "1ba041120af144c991958decab20d241",
+                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+                "Value": "10uF",
+                "Tolerance": "±10%",
+                "Voltage Rating": "25V",
+                "Temperature Coefficient": "X5R",
+                "Name": "={Value}",
+                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I15",
+                "DeviceName": "CL21A106KAYNNNE_C15850",
+                "FootprintName": "C0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge6": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "63fd58cc483dcc91",
+                "Footprint": "885d61a0af1d8137",
+                "PCB Layer": "Default",
+                "Symbol": "e80b678982c70858",
+                "Designator": "L1",
+                "Unique ID": "gge6",
+                "LCSC Part Name": "1uH ±20% 4.78A",
+                "Supplier Part": "C5363838",
+                "Manufacturer": "APV(爱普微)",
+                "Manufacturer Part": "APSWPA4020S1R0MTF",
+                "Supplier Footprint": "SMD,4x4mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230530/A928E36C9C0D5568E2FD40B807FF4643.pdf",
+                "Supplier": "LCSC",
+                "Value": "1uH",
+                "Tolerance": "±20%",
+                "Rated Current": "2.15A",
+                "Saturation Current (Isat)": "4.78A",
+                "DC Resistance (DCR)": "38mΩ",
+                "Type": "磁胶屏蔽绕线电感",
+                "Ratings": "-",
+                "Name": "={Value}",
+                "Description": "电感值:1uH;精度:±20%;额定电流:2.15A;饱和电流(Isat):4.78A;类型:磁胶屏蔽绕线电感;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I16",
+                "DeviceName": "APSWPA4020S1R0MTF",
+                "FootprintName": "IND-SMD_L4.0-W4.0_APSWPA4020"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "SW",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "BAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge7": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "53448c00ac2a3a67",
+                "Footprint": "2ec1e169c7f46fe4",
+                "PCB Layer": "Default",
+                "Symbol": "c93b28cecbb7b6d2",
+                "Designator": "C2",
+                "Unique ID": "gge7",
+                "LCSC Part Name": "10uF ±10% 25V",
+                "Supplier Part": "C15850",
+                "Manufacturer": "SAMSUNG(三星)",
+                "Manufacturer Part": "CL21A106KAYNNNE",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
+                "Supplier": "LCSC",
+                "3D Model": "1ba041120af144c991958decab20d241",
+                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+                "Value": "10uF",
+                "Tolerance": "±10%",
+                "Voltage Rating": "25V",
+                "Temperature Coefficient": "X5R",
+                "Name": "={Value}",
+                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I17",
+                "DeviceName": "CL21A106KAYNNNE_C15850",
+                "FootprintName": "C0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "BAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge8": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "53448c00ac2a3a67",
+                "Footprint": "2ec1e169c7f46fe4",
+                "PCB Layer": "Default",
+                "Symbol": "c93b28cecbb7b6d2",
+                "Designator": "C3",
+                "Unique ID": "gge8",
+                "LCSC Part Name": "10uF ±10% 25V",
+                "Supplier Part": "C15850",
+                "Manufacturer": "SAMSUNG(三星)",
+                "Manufacturer Part": "CL21A106KAYNNNE",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
+                "Supplier": "LCSC",
+                "3D Model": "1ba041120af144c991958decab20d241",
+                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+                "Value": "10uF",
+                "Tolerance": "±10%",
+                "Voltage Rating": "25V",
+                "Temperature Coefficient": "X5R",
+                "Name": "={Value}",
+                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I18",
+                "DeviceName": "CL21A106KAYNNNE_C15850",
+                "FootprintName": "C0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VOUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge9": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d62aee65e3c58955",
+                "Footprint": "5a5c9cccc0162ddb",
+                "PCB Layer": "Default",
+                "Symbol": "2aebb1dab5636c2f",
+                "Designator": "SW1",
+                "Unique ID": "gge9",
+                "LCSC Part Name": "6*3.6*2.5mm 立贴 轻触开关",
+                "Supplier Part": "C318938",
+                "Manufacturer": "XKB Connection(中国星坤)",
+                "Manufacturer Part": "TS-1101-C-W",
+                "Supplier Footprint": "SMD,6x3.6mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TS-1101-C-W/300030.html",
+                "Supplier": "LCSC",
+                "3D Model": "0fd6340cfb7d45bfbbb5f8576d023f85",
+                "3D Model Title": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W",
+                "3D Model Transform": "315.232,145.669,0,0,0,0,0,0,0",
+                "Circuit": "单刀单掷",
+                "Actuator Style": "矩形按钮",
+                "Operating Force": "2.6N",
+                "Mounting Type": "立贴",
+                "Length": "6mm",
+                "Width": "3.6mm",
+                "Switch Height": "2.5mm",
+                "with Bracket": "不带支架",
+                "Contact Current": "50mA",
+                "Voltage Rating": "12V",
+                "Actuator/Cap Color": "-",
+                "With Lamp": "无",
+                "IP Rating": "-",
+                "Termination Style": "-",
+                "Life": "5万次",
+                "Operating Temperature": "-30℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "电路结构:单刀单掷;按钮形状:矩形按钮;作用力:2.6N;安装方式:立贴;开关长度:6mm;开关宽度:3.6mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:5万次;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I19",
+                "DeviceName": "TS-1101-C-W",
+                "FootprintName": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge10": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "b728130b23c3ce60",
+                "Footprint": "37553a012d0ee617",
+                "PCB Layer": "Default",
+                "Symbol": "92af3bc7ebd87511",
+                "Designator": "J2",
+                "Unique ID": "gge10",
                 "LCSC Part Name": "1x2P 间距:2.54mm 弯插",
-                "Unique ID": "gge16",
+                "Supplier Part": "C2932679",
+                "Manufacturer": "kinghelm(金航标)",
+                "Manufacturer Part": "KH-2.54FH90-1X2P-H8.5",
+                "Supplier Footprint": "弯插,P=2.54mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KH-2.54FH90-1X2P-H8.5/3278200.html",
+                "Supplier": "LCSC",
+                "3D Model": "a255c5a44f784c7a8d1e9bc183a6e44e",
+                "3D Model Title": "HDR-TH_2P-P2.54-H-F-W10.0-N",
+                "3D Model Transform": "216.1413,399.6055,0,0,0,0,0,-192.913,-122.047",
+                "Holes Structure": "1x2P",
+                "Pitch": "2.54mm",
+                "Row Spacing": "-",
+                "Circular Hole / Square Hole": "方孔",
+                "Mounting Type": "弯插",
+                "Number of Rows": "单排",
+                "Number of Positions": "2P",
+                "Current Rating": "3A",
+                "Voltage Rating (Max)": "-",
+                "Holes Direction": "侧面",
+                "Insulation Height": "8.5mm",
+                "Contact Material": "黄铜",
+                "Contact Plating": "金",
+                "Operating Temperature": "-40℃~+105℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I20",
                 "DeviceName": "KH-2.54FH90-1X2P-H8.5",
                 "FootprintName": "HDR-TH_2P-P2.54-H-F-W10.0-N"
             },
@@ -1259,46 +860,46 @@
                 }
             }
         },
-        "gge17": {
+        "gge11": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "d191d173bcf68d3b",
-                "Footprint": "106dafb9d3e2956a",
+                "Device": "b728130b23c3ce60",
+                "Footprint": "37553a012d0ee617",
                 "PCB Layer": "Default",
-                "Symbol": "ffb050de72857dce",
+                "Symbol": "92af3bc7ebd87511",
                 "Designator": "J3",
-                "Channel ID": "$1I18",
-                "Group ID": "",
-                "Reuse Block": "",
-                "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
-                "Name": "={Manufacturer Part}",
-                "Operating Temperature": "-40℃~+105℃",
-                "Contact Plating": "金",
-                "Contact Material": "黄铜",
-                "Insulation Height": "8.5mm",
-                "Holes Direction": "侧面",
-                "Voltage Rating (Max)": "-",
-                "Current Rating": "3A",
-                "Number of Positions": "2P",
-                "Number of Rows": "单排",
-                "Mounting Type": "弯插",
-                "Circular Hole / Square Hole": "方孔",
-                "Row Spacing": "-",
-                "Pitch": "2.54mm",
-                "Holes Structure": "1x2P",
-                "3D Model Transform": "216.1413,399.6055,0,0,0,0,0,-192.913,-122.047",
-                "3D Model Title": "HDR-TH_2P-P2.54-H-F-W10.0-N",
-                "3D Model": "a255c5a44f784c7a8d1e9bc183a6e44e",
-                "Supplier": "LCSC",
-                "Datasheet": "https://item.szlcsc.com/datasheet/KH-2.54FH90-1X2P-H8.5/3278200.html",
-                "JLCPCB Part Class": "Extended Part",
-                "Supplier Footprint": "弯插,P=2.54mm",
-                "Manufacturer Part": "KH-2.54FH90-1X2P-H8.5",
-                "Manufacturer": "kinghelm(金航标)",
-                "Supplier Part": "C2932679",
+                "Unique ID": "gge11",
                 "LCSC Part Name": "1x2P 间距:2.54mm 弯插",
-                "Unique ID": "gge17",
+                "Supplier Part": "C2932679",
+                "Manufacturer": "kinghelm(金航标)",
+                "Manufacturer Part": "KH-2.54FH90-1X2P-H8.5",
+                "Supplier Footprint": "弯插,P=2.54mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KH-2.54FH90-1X2P-H8.5/3278200.html",
+                "Supplier": "LCSC",
+                "3D Model": "a255c5a44f784c7a8d1e9bc183a6e44e",
+                "3D Model Title": "HDR-TH_2P-P2.54-H-F-W10.0-N",
+                "3D Model Transform": "216.1413,399.6055,0,0,0,0,0,-192.913,-122.047",
+                "Holes Structure": "1x2P",
+                "Pitch": "2.54mm",
+                "Row Spacing": "-",
+                "Circular Hole / Square Hole": "方孔",
+                "Mounting Type": "弯插",
+                "Number of Rows": "单排",
+                "Number of Positions": "2P",
+                "Current Rating": "3A",
+                "Voltage Rating (Max)": "-",
+                "Holes Direction": "侧面",
+                "Insulation Height": "8.5mm",
+                "Contact Material": "黄铜",
+                "Contact Plating": "金",
+                "Operating Temperature": "-40℃~+105℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I21",
                 "DeviceName": "KH-2.54FH90-1X2P-H8.5",
                 "FootprintName": "HDR-TH_2P-P2.54-H-F-W10.0-N"
             },
@@ -1321,6 +922,405 @@
                     "name": "2",
                     "number": "2",
                     "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge12": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "15d213221bfc57a0",
+                "Footprint": "7390cb2b37b5e021",
+                "PCB Layer": "Default",
+                "Symbol": "b543317fee32bd70",
+                "Designator": "D1",
+                "Unique ID": "gge12",
+                "LCSC Part Name": "0603 红灯 高亮",
+                "Supplier Part": "C2286",
+                "Manufacturer": "KENTO",
+                "Manufacturer Part": "KT-0603R",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
+                "Supplier": "LCSC",
+                "3D Model": "866a33bb88064d05820867a448e6f5fc",
+                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
+                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+                "Illumination Color": "红色",
+                "Voltage - Forward(Vf)": "1.8V~2.4V",
+                "Power(Watts)": "40mW",
+                "Forward Current": "20mA",
+                "Wavelength - Dominant": "615nm~630nm",
+                "Peak Wavelength": "645nm",
+                "Diode Configuration": "独立二极管",
+                "Lens Color": "无色透明透镜",
+                "Color Temperature": "-",
+                "Luminous Intensity": "300mcd",
+                "Viewing Angle": "120°",
+                "Mounting Style": "-",
+                "Operating Temperature": "-40℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I22",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED1_AN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge13": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d87b8262d7936cec",
+                "Footprint": "79b23f89afedd804",
+                "PCB Layer": "Default",
+                "Symbol": "7ed76a6882311793",
+                "Designator": "R1",
+                "Unique ID": "gge13",
+                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+                "Supplier Part": "C21190",
+                "Manufacturer": "UNI-ROYAL(厚声)",
+                "Manufacturer Part": "0603WAF1001T5E",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Type": "厚膜电阻",
+                "Value": "1kΩ",
+                "Tolerance": "±1%",
+                "Power(Watts)": "100mW",
+                "Voltage-Supply(Max)": "75V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I23",
+                "DeviceName": "0603WAF1001T5E",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "LED1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED1_AN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge14": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "15d213221bfc57a0",
+                "Footprint": "7390cb2b37b5e021",
+                "PCB Layer": "Default",
+                "Symbol": "b543317fee32bd70",
+                "Designator": "D2",
+                "Unique ID": "gge14",
+                "LCSC Part Name": "0603 红灯 高亮",
+                "Supplier Part": "C2286",
+                "Manufacturer": "KENTO",
+                "Manufacturer Part": "KT-0603R",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
+                "Supplier": "LCSC",
+                "3D Model": "866a33bb88064d05820867a448e6f5fc",
+                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
+                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+                "Illumination Color": "红色",
+                "Voltage - Forward(Vf)": "1.8V~2.4V",
+                "Power(Watts)": "40mW",
+                "Forward Current": "20mA",
+                "Wavelength - Dominant": "615nm~630nm",
+                "Peak Wavelength": "645nm",
+                "Diode Configuration": "独立二极管",
+                "Lens Color": "无色透明透镜",
+                "Color Temperature": "-",
+                "Luminous Intensity": "300mcd",
+                "Viewing Angle": "120°",
+                "Mounting Style": "-",
+                "Operating Temperature": "-40℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I24",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED2_AN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge15": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d87b8262d7936cec",
+                "Footprint": "79b23f89afedd804",
+                "PCB Layer": "Default",
+                "Symbol": "7ed76a6882311793",
+                "Designator": "R2",
+                "Unique ID": "gge15",
+                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+                "Supplier Part": "C21190",
+                "Manufacturer": "UNI-ROYAL(厚声)",
+                "Manufacturer Part": "0603WAF1001T5E",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Type": "厚膜电阻",
+                "Value": "1kΩ",
+                "Tolerance": "±1%",
+                "Power(Watts)": "100mW",
+                "Voltage-Supply(Max)": "75V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I25",
+                "DeviceName": "0603WAF1001T5E",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "LED2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED2_AN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge16": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "15d213221bfc57a0",
+                "Footprint": "7390cb2b37b5e021",
+                "PCB Layer": "Default",
+                "Symbol": "b543317fee32bd70",
+                "Designator": "D3",
+                "Unique ID": "gge16",
+                "LCSC Part Name": "0603 红灯 高亮",
+                "Supplier Part": "C2286",
+                "Manufacturer": "KENTO",
+                "Manufacturer Part": "KT-0603R",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
+                "Supplier": "LCSC",
+                "3D Model": "866a33bb88064d05820867a448e6f5fc",
+                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
+                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+                "Illumination Color": "红色",
+                "Voltage - Forward(Vf)": "1.8V~2.4V",
+                "Power(Watts)": "40mW",
+                "Forward Current": "20mA",
+                "Wavelength - Dominant": "615nm~630nm",
+                "Peak Wavelength": "645nm",
+                "Diode Configuration": "独立二极管",
+                "Lens Color": "无色透明透镜",
+                "Color Temperature": "-",
+                "Luminous Intensity": "300mcd",
+                "Viewing Angle": "120°",
+                "Mounting Style": "-",
+                "Operating Temperature": "-40℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I26",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED3_AN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge17": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d87b8262d7936cec",
+                "Footprint": "79b23f89afedd804",
+                "PCB Layer": "Default",
+                "Symbol": "7ed76a6882311793",
+                "Designator": "R3",
+                "Unique ID": "gge17",
+                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+                "Supplier Part": "C21190",
+                "Manufacturer": "UNI-ROYAL(厚声)",
+                "Manufacturer Part": "0603WAF1001T5E",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Type": "厚膜电阻",
+                "Value": "1kΩ",
+                "Tolerance": "±1%",
+                "Power(Watts)": "100mW",
+                "Voltage-Supply(Max)": "75V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I27",
+                "DeviceName": "0603WAF1001T5E",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "LED3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED3_AN",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -1358,26 +1358,8 @@
             }
         },
         "netRule": {
-            "VBUS": {
-                "net": "VBUS",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
             "LED1": {
                 "net": "LED1",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "LED2": {
-                "net": "LED2",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "LED3": {
-                "net": "LED3",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1388,26 +1370,20 @@
                     "TrackPhysics": ""
                 }
             },
-            "BAT": {
-                "net": "BAT",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
             "SW": {
                 "net": "SW",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
             },
-            "VOUT": {
-                "net": "VOUT",
+            "CC1": {
+                "net": "CC1",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
             },
-            "GND": {
-                "net": "GND",
+            "CC2": {
+                "net": "CC2",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1424,20 +1400,44 @@
                     "TrackPhysics": ""
                 }
             },
+            "LED2": {
+                "net": "LED2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
             "LED3_AN": {
                 "net": "LED3_AN",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
             },
-            "CC1": {
-                "net": "CC1",
+            "LED3": {
+                "net": "LED3",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
             },
-            "CC2": {
-                "net": "CC2",
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BAT": {
+                "net": "BAT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VOUT": {
+                "net": "VOUT",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }

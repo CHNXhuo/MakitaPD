@@ -57,11 +57,11 @@ description: >-
 |---|---|
 | DRC | error = 0；warning 逐条说明（C1 通过：0 error / 0 warning） |
 | 网表 | 导出成功，`pinInfoMap` 逐引脚与 SPEC 网络表一致 |
-| BOM | 导出成功，器件数/位号/立创编号齐全（C1：17 元件 / 9 类料） |
+| BOM | 导出成功，器件数/位号/立创编号齐全（C1：17 元件 / 9 类料）；HALF_OFFLINE 下 `getBomFile` 报错时由 `.enet` 的 `components[*].props` 生成 |
 | 源码合规 | `.epru` 经 `format validate` → ok:true；若报 `SCHEMA_REQUIRED` 且定位到 `NO_CONNECT` ATTR 缺样式字段，属云端对 API 属性精简的平台现象，记录说明即可（编辑器可开、DRC 正常），不要为过校验删 no-connect |
 | 规格一致 | SPEC 关键参数与器件清单逐项对照，偏差 0 |
-| 交付完整 | 网表 + BOM + 原理图 PNG + 工程包（.epro2）+ 校验日志 |
-| 产物格式 | ONLINE 模式：`.epro2` + `.epru`（无 `.eprj3`）；离线模式才产出 `.eprj3` |
+| 交付完整 | 网表 + BOM + 原理图 PNG + 工程（**HALF_OFFLINE：原生 `.eprj3` 文件夹**）+ 校验日志 |
+| 产物格式 | ONLINE 模式：`.epro2` + `.epru`（无 `.eprj3`）；**HALF_OFFLINE 模式：`projects\<name>\<name>.eprj3` 文件夹（C1 v2 实测交付格式）** |
 
 ## 增量改版（需求变更时）
 
@@ -84,8 +84,12 @@ description: >-
 | `format validate` 对 `getDocumentSource()` 输出报错 | 缺 META 等 67 项，非规范导出；改用 `.epro2` 内的 `.epru` |
 | `.epru` 仍报 70 条 `SCHEMA_REQUIRED`（`NO_CONNECT` ATTR 缺 `keyVisible/valueVisible/rotation/color/...`） | 云端保存会精简 API 创建的 NO_CONNECT 记录字段（编辑器加载自动补默认值，DRC/网表正常）。属平台现象：在报告中注明，不要删 no-connect（否则 DRC 回到 6 条 `CHECKFLOATPIN`） |
 | GUI 里只见元件不见导线 | 上游漏了 `sch_Document.save()`（`--destroy` 丢未保存编辑）；回 eda-build 重加导线并保存，save 后再导出 |
-| 想导出 `.eprj3` 但切换模式被拒 | ONLINE 模式 `mode switch` 锁死（`MODE_SWITCH_LOCKED`）；ONLINE 交付用 `.epro2`，`.eprj3` 需离线模式 |
+| 想导出 `.eprj3` 但切换模式被拒 | ONLINE 模式 `mode switch` 锁死（`MODE_SWITCH_LOCKED`）；ONLINE 交付用 `.epro2`，切 HALF_OFFLINE 后工程直接落盘 `.eprj3` 文件夹 |
 | 网表读到的仍是旧值 | 补 `waitForAllDocsConsistent` 后重读 |
+| 网表出现 `$1Nxx` 自动网名 / DRC `SHOWDANDLING` | 导线 net 名为空或漏名（多段转角/汇流处断开）→ 回 eda-build 把所有导线补回 net 名（不显示文字用 `updateNetLabel` 移页外） |
+| DRC `NETOBJECTONGRID`（warn） | 导线端点/标签坐标不在 10 网格上 → 调到 10 的倍数（改完重跑 DRC） |
+| 重开工程后网表变了 / 符号脚 net 为空 | 符号直贴引脚（没经导线）或漏 save → 回 eda-build 补短导线并 save；重开后必须再次逐引脚核对网表 |
+| HALF_OFFLINE `getBomFile` 抛 `reading 'uuid'` | 平台接口缺陷：由 `.enet` 的 `components[*].props` 生成 BOM，并在 run.log 写明来源 |
 
 ## 输出：`VERIFY.md`（或 `run.log` 的校验段）
 

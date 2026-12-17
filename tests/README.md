@@ -17,14 +17,14 @@
 - `prompt.md`：真实需求原文（测试输入）
 - `SPEC.md`：power-spec 产出的规格书（含拓扑判断与参数计算）
 - `expected.md`：预期结果
-- `run.log`：真实运行记录（待工程构建时生成）
-- `output/`：`.eprj3` 工程与网表/BOM（待工程构建时生成）
+- `run.log`：真实运行记录（C1 已生成）
+- `output/`：`.eprj3` 工程与网表/BOM（C1 已生成）
 
 ## 当前完成度（诚实标注）
 
 | 案例 | 规格/拓扑 | 参数计算 | 工程构建 | ERC/DRC | 交付物 |
 |---|---|---|---|---|---|
-| C1 | ✅ | ✅ | ✅ 已完成（17 元件，`output/`） | ✅ 0 error / 0 warning | ✅ 网表+BOM+PNG+epro2+epru |
+| C1 | ✅ | ✅ | ✅ 已完成（17 元件，`output/`，半离线原生 `.eprj3`） | ✅ 0 error / 0 warning | ✅ `.eprj3` + 网表 + BOM + PNG |
 | C2 | ✅（含增量改版 v2） | ✅ | ⏳ 待 eda-build | ⏳ | ⏳ |
 | C3 | ✅ | ✅ | ⏳ 待 eda-build | ⏳ | ⏳（规格书已交付） |
 

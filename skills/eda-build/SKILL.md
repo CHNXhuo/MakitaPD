@@ -26,7 +26,7 @@ description: >-
 ## 实测调用顺序（C1 实测通过，2026-12-17）
 
 ```
-0. doctor / mode query        → connected:true；记下当前 mode（本机为 ONLINE 云端工程）
+0. doctor / mode query        → connected:true；记下当前 mode（ONLINE=云端工程；HALF_OFFLINE=本地工程，直接落盘 .eprj3 文件夹）
 1. open --headless true       → 拿 sessionId（独立会话，不动你的 GUI 窗口）
 2. doc api --class-name X     → 先查签名再调用，不凭记忆
 3. invoke（建工程）：
@@ -81,7 +81,20 @@ description: >-
 - **`createProject` 不会自动打开工程**：不 `openProject` 时 `createSchematic()` 返回 `undefined`。
 - **重试必须幂等**：每次都 `createProject` 会让云端多出空工程——C1 因此多建了一个空的 `MakitaPD_C1_1S_5V2A`，在 GUI 里打开正是空白。建完 uuid 立刻记录。
 - **`getAllProjectsUuid()` 在新的 headless 会话返回 `[]`**：不能靠它判重/找回工程，恢复靠 run.log 里记下的 uuid。
-- **ONLINE 模式没有 `.eprj3` 文件夹**：`mode switch` 被锁（`MODE_SWITCH_LOCKED`）。只能导出 `.epro2`（zip：`project2.json` + `.epru`）。要 `.eprj3` 须离线/半离线模式，目前未打通。
+- **ONLINE 模式没有 `.eprj3` 文件夹**：`mode switch` 被锁（`MODE_SWITCH_LOCKED`），只能导出 `.epro2`。
+  **切到 HALF_OFFLINE 后，`createProject(name,…)` 直接在 `E:\Documents\LCEDA-Pro\projects\<name>\` 落盘原生 `.eprj3` 文件夹**（含 `<name>.eprj3` 元数据 + `sch/` + `pcb/` + `panel/`），复制该文件夹即交付（C1 v2 实测）。
+- **半离线新会话打开已有工程**：`openProject(pid)` → `waitForReady(pid)` → 确认 `getCurrentProjectInfo()` 非空 → 再 `openDocument(pageUuid)` + `waitForDocumentReady`；若 `sch_Drc.check` 报 `doctype(-1) not support check sch drc`，是文档没开好（工程未 ready 时就 openDocument），重开即可。
+- **`createSchematic()` 会在 HALF_OFFLINE 也自动生成一个 `Schematic1_1` 空图**：用 `dmt_Schematic.deleteSchematic(多余 uuid)` 删掉，只留 `Schematic1`（页 `P1`）。
+- **`addNetFlag` 的锚点 (x,y) 就是符号的连接引脚点**（旋转围绕锚点，引脚不动）：
+  `Power`：rot0=朝上 ｜ 90=朝左 ｜ 180=朝下 ｜ 270=朝右；
+  `Ground`：rot0=朝下 ｜ 90=朝右 ｜ 180=朝上 ｜ 270=朝左（实测 PNG 确认）。
+- **⚠️ 符号直接贴在引脚坐标上不连通**：`addNetFlag` 锚点与引脚坐标重合（无导线）→ 网表该脚 `net` 为空（C1 v2 踩了 9 个脚）。必须从引脚画一段短导线到符号锚点（导线与符号端点重合）。
+- **⚠️ 导线 net 名不能省**：把 `wire.net` 设为空只是不显示文字，但**多段导线转角 / 汇流节点处几何不合并**（网表出现 `$1Nxx` 自动网名、DRC `SHOWDANDLING`）。**所有导线保留 net 名**；电源/地的网名靠符号与同名导线共同保证。
+- **隐藏导线上的 NET 文字**：`ATTR valueVisible:false` 渲染无效（仍显示）；用 `sch_SourcePrimitiveAttribute.updateNetLabel({projectId,schematicName,pageName, primitiveId:<NET属性id>, x:-500, y:-500})` 把标签移到页外（从 `<page>.esch2` 里找 `ATTR key="NET"` 的 `id` 与 `parentId`；net 属性本身保留）。信号 stub 的标签保留显示。
+- **DRC `NETOBJECTONGRID`**：stub 端点/导线坐标要落在 10 的网格上（478/466 → 改 480/470 即清零）。
+- **位号压着符号图形**（D1–D3 的位号压在 LED 箭头、SW1 位号压在开关符号）：`sch_SourcePrimitiveComponent.updateAttribute({projectId,schematicName,pageName, primitiveId, key:'Designator', x, y})` 改到符号上方（C1 v2：D 位号 y+38，SW1 y+30）。
+- **HALF_OFFLINE 下 `sch_ManufactureData.getBomFile()` 报错**（`Cannot read properties of undefined (reading 'uuid')`，带/不带参数都报）→ BOM 改由导出的 `.enet` 中 `components[*].props`（Manufacturer Part / Value / Supplier Part / Supplier Footprint / LCSC Part Name）自行汇总 CSV。
+- **`modifySchematicPageTitleBlock` 返回 `true` 但字段没写入**（重读仍空）→ 标题栏暂用默认（绘制/审核空），不要谎称已填。
 - **`saveFile` 会弹保存对话框**：headless 不可用，一律 `arrayBuffer → base64 → 本地写`；base64 转换按 0x8000 分块，避免栈溢出。
 - **`getDocumentSource()` 的文本不能当校验源**：`format validate` 报缺 META 等 67 项；用 `.epro2` 里的 `.epru`，实测 `format validate` 返回 `ok:true`。
 - **BOM CSV 是 UTF-16LE**（带 BOM），解码时要注意。
@@ -120,4 +133,6 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 - [ ] 关会话前已 `sch_Document.save()` 且重取网表确认 net 非空（不能只看元件数）
 - [ ] 会话已正确关闭（无残留 CLI 窗口）
 - [ ] 导出 PNG 复核（对照 sch-style）：电源/地均为符号、network label 不压器件、位号+值无重叠、功能分区/标题栏齐全
-- [ ] 已知瑕疵：C1 是 sch-style 定稿前的产物（GND/电源用 stub+net 充当、标签重叠）；重画/新案例必须按 sch-style
+- [ ] 电源/地导线标签已移页外（`updateNetLabel x:-500,y:-500`），图上仅剩符号名 + 信号网络标签
+- [ ] 每个电源/地符号都经一段导线连到引脚（不能直贴）；无 `$1Nxx` 自动网名残留
+- [ ] 参考样例：C1 v2（半离线 `.eprj3`，17 元件 / 49 引脚核对一致 / DRC 0/0）见 `tests/case1_1s_5v2a/`

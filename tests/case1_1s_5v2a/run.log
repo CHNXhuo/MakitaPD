@@ -1,95 +1,87 @@
-# C1 运行记录（run.log）
+# C1 运行记录（run.log · v2：半离线模式 + sch-style 规范重画）
 
-- 日期：2026-12-17
-- 环境：WorkBuddy ｜ 模型 腾讯/混元 Hy ｜ 嘉立创EDA专业版 v4.1.128（build v41.2.1-jlc-sa-win-x64.6，ONLINE 模式）
-- 工程：`MakitaPD C1 Test` ｜ projectId `66841e313a21484c8007b902669417dd`
-- 原理图：`Schematic1` / 图页 `P1`（uuid `2fecd283a829dc95`）
+- 日期：2026-12-17（20:35–21:05）
+- 环境：WorkBuddy ｜ 嘉立创EDA专业版 v4.1.128（build v41.2.1-jlc-sa-win-x64.6，**HALF_OFFLINE 模式**）
+- 工程：`MakitaPD_C1_1S_5V2A` ｜ projectId `5cd1f7c0a05b2de3600c4baa9c1b355df036058cf06c789ac7d6ab306acf6060`
+- 原理图：`Schematic1` / 图页 `P1`（pageUuid `9c5170ef1b2be56b`）
+- 工程落盘：`E:\Documents\LCEDA-Pro\projects\MakitaPD_C1_1S_5V2A\`（**原生 `.eprj3` 文件夹**，已复制到 `output/MakitaPD_C1_1S_5V2A.eprj3/`）
+
+> 相对 v1 的变化：切到半离线模式后重跑，产出真正的 `.eprj3` 工程文件夹；按 `skills/sch-style/SKILL.md`
+> 重新布局——电源/地全部用电源符号，信号用短 stub+网络标签，功能分区铺满 A4，位号+值显示且不重叠。
 
 ## 1. 环境探测
 
 | 命令 | 结果 |
 |---|---|
-| `doctor` | `ok:true`, `connected:true`, `versionMatch:true`（endpoint JLCEDAPro45b4c364） |
-| `mode query` | `ONLINE` |
-| `open --headless true` | session `004e5e98-0ed6-419f-ad56-f66a072f07a7` |
+| `mode query` | `HALF_OFFLINE` |
+| `doctor` | `ok:true`, `connected:true`, `versionMatch:true` |
+| `open --headless true` | 新会话（每次建/改工程前先开） |
 
-## 2. 建工程
+## 2. 建工程（半离线 → 本地 `.eprj3`）
 
 | 步骤 | 结果 |
 |---|---|
-| `dmt_Project.createProject('MakitaPD C1 Test')` | uuid `66841e313a21484c8007b902669417dd` |
+| `dmt_Project.createProject('MakitaPD_C1_1S_5V2A', …, 描述)` | uuid `5cd1f7c0…acf6060`；磁盘出现 `projects\MakitaPD_C1_1S_5V2A\`（`.eprj3` 文件夹 + `sch/` + `pcb/` + `panel/`） |
 | `dmt_Project.openProject(uuid)` → `waitForReady` | `true` / `true` |
-| `dmt_Schematic.createSchematic()` | `Schematic1`（uuid `27f2ba053797eb3d`）；含默认页 `P1`（uuid `2fecd283a829dc95`） |
-| `dmt_EditorControl.openDocument(pageUuid)` → `waitForDocumentReady` | tab `2fecd283a829dc95@66841e…`, ready `true` |
+| `dmt_Schematic.createSchematic()` | `Schematic1`（uuid `6e717f8678f80985`）+ 页 `P1`（`9c5170ef1b2be56b`）；另自动生成的多余空图 `Schematic1_1` 用 `deleteSchematic` 删除 |
 
-## 3. 放置元件（17 个）
+## 3. 布局（sch-style 功能分区）
 
-`sch_SourcePrimitiveComponent.add` 全部 `ok:true`：
+A4 横向（1170×825）从左到右分区，元件中心间距≥100：
 
-| 位号 | 器件 | 立创编号 | 值/型号 |
-|---|---|---|---|
-| U1 | IP5306 | C181692 | 1S 移动电源 SOC（ESOP-8，2.1A 充/放） |
-| L1 | APSWPA4020S1R0MTF | C5363838 | 1µH 功率电感 |
-| C1, C2, C3 | CL21A106KAYNNNE | C15850 | 10µF（C1=VBUS，C2=BAT，C3=VOUT 去耦） |
-| R1, R2, R3 | 0603WAF1001T5E | C21190 | 1kΩ（LED 限流） |
-| R4, R5 | FRC0805J512TS | C2930296 | 5.1kΩ（Type-C CC1/CC2 下拉） |
-| D1, D2, D3 | KT-0603R | C2286 | 红色 LED（电量指示） |
-| SW1 | TS-1101-C-W | C318938 | 轻触按键（KEY） |
-| J1 | TYPE-C16PIN | C393939 | Type-C 16P 充电输入口 |
-| J2 | KH-2.54FH90-1X2P-H8.5 | C2932679 | 2P 排针（电池 BAT/GND） |
-| J3 | KH-2.54FH90-1X2P-H8.5 | C2932679 | 2P 排针（5V 输出 VOUT/GND） |
+| 区域 | 元件 | 坐标（中心） |
+|---|---|---|
+| 输入/接口（左） | J1 TYPE-C16PIN（**rotation 180**，引脚朝右） | (200,420) |
+| CC 下拉 | R4 / R5 | (390,300) / (390,510) |
+| 控制（中） | U1 IP5306 | (560,420) |
+| 输入去耦 | C1 10µF（VBUS-GND） | (470,600) |
+| 功率级（右中） | L1 1µH | (800,440) |
+| 电池去耦 / 输出去耦 | C2 / C3 10µF | (820,560) / (960,560) |
+| 按键（下） | SW1 | (560,250) |
+| 输出/电池接口（右） | J2（BAT/GND）/ J3（VOUT/GND） | (1000,420) / (1000,320) |
+| 状态指示（顶行） | D1+R1 / D2+R2 / D3+R3 | y=700，x=200/400、560/760、900/1040 |
 
-## 4. 接线
+## 4. 连线（sch-style：电源/地符号；信号 stub+网络标签）
 
-`sch_SourcePrimitiveWire.add` 共 49 段带 net 的短导线（`ok:49 fail:0`）。
+- **导线** 56 段（`sch_SourcePrimitiveWire.add`，全部 ok）：其中信号 stub 带 net 名（显示网络标签）；电源/地导线 net 名保留（网表用）但标签文字移到页外。
+- **电源/地符号** 24 个（`sch_SourcePrimitiveComponent.addNetFlag`，全部 ok）：
+  - `GND`→Ground（地(G)）：多处（U1.EP、J1 总线/单脚、R4/R5、C1–C3、D1–D3、SW1、J2/J3、各总线）
+  - `VBUS`/`BAT`/`VOUT`→Power 符号（各网络名）
+- **J1 Type-C**：VBUS（A4B9/B4A9）经竖向总线到 Power 符号；GND（A1B12 单独一脚 + B1A12/SHELL1-4 五脚汇流）经总线到 Ground 符号；CC1/CC2 用 stub+标签；6 个未用脚（A6/A7/A8/B6/B7/B8）设 `setNoConnect`。
+- 网络 14 个：`VBUS GND BAT SW VOUT KEY LED1 LED2 LED3 LED1_AN LED2_AN LED3_AN CC1 CC2`
 
-网络清单（14 个）：`VBUS` `GND` `BAT` `SW` `VOUT` `KEY` `LED1` `LED2` `LED3` `LED1_AN` `LED2_AN` `LED3_AN` `CC1` `CC2`
+符号朝向实测（`addNetFlag` rotation）：
+- Power：0 朝上；90 朝左；180 朝下；270 朝右
+- Ground：0 朝下；90 朝右；180 朝上；270 朝左
 
-连接关系（网表回读逐引脚核对，全部一致）：
+## 5. 校验
 
-- `VBUS`：U1.1(VIN)、C1.1、J1.A4B9、J1.B4A9
-- `BAT`：U1.6、L1.2、C2.1、J2.1
-- `SW`：U1.7、L1.1
-- `VOUT`：U1.8、C3.1、J3.1
-- `KEY`：U1.5、SW1.1
-- `LED1/LED2/LED3`：U1.2/3/4 → R1/R2/R3.1
-- `LED1_AN/…`：R1/R2/R3.2 → D1/D2/D3.1(阳极)
-- `CC1/CC2`：J1.A5 → R4.1；J1.B5 → R5.1；R4/R5.2 → GND
-- `GND`：U1.9(EP)、C1.2、C2.2、C3.2、D1/2/3.K、SW1.2、R4.2、R5.2、J2.2、J3.2、J1(A1B12/B1A12/SHELL1-4)
-
-## 5. 网表核对
-
-`sch_Netlist.getNetlist('JLCEDA')` → 解析后 17 个器件的 `pinInfoMap`：
-全部引脚 net 与设计一致；J1 未用引脚 `A6/A7/A8/B6/B7/B8` 为空（已设 no-connect）。
-
-## 6. DRC
-
-| 轮次 | 结果 |
+| 项 | 结果 |
 |---|---|
-| 首次 `sch_Drc.check(true,false,true)` | 1 条 `warn`：`CHECKFLOATPIN`（J1 的 A6/A7/A8/B6/B7/B8 未连接） |
-| 对上述 6 个引脚 `sch_SourcePin.setNoConnect(noConnect:true)` 后 | **0 error、0 warning**（`total:0`） |
+| 网表逐引脚核对（49 个应连引脚） | **49/49 与设计一致**（含 J1 6 个 NC 脚为空） |
+| DRC `sch_Drc.check(true,false,true)` | **0 error / 0 warning** |
+| 保存后重开工程复核 | 网表一致、DRC 0（`sch_Document.save()` + 重开会话验证持久化） |
 
-## 7. 导出交付物（output/）
+过程踩坑与修复（已写进 `skills/eda-build`、`skills/eda-verify`）：
+1. **符号直贴引脚不连通**：`addNetFlag` 锚点与引脚坐标重合（无导线）→ 网表该脚 net 为空（9 个引脚）。修复：补一段短导线（引脚→符号锚点）。
+2. **无 net 名的导线在多段/节点处不连通**：把导线 net 清空虽不显示文字，但转角/汇流处几何不合并（出现 `$1N60` 等自动网名、DRC `SHOWDANDLING`）。修复：**所有导线保留 net 名**。
+3. **NET 文本隐藏**：`valueVisible:false` 不生效（渲染仍显示）；改用 `sch_SourcePrimitiveAttribute.updateNetLabel({primitiveId: NET属性id, x:-500, y:-500})` 把电源/地导线文字移到页外（从 P1.esch2 取 ATTR key=NET 的 id）。信号 stub 标签保留显示。
+4. **DRC `NETOBJECTONGRID`**：LED2/LED3 stub 末端 478/466 不在 10 网格 → 改 480/470 后清零。
+5. **位号压符号**：D1–D3 位号压在 LED 箭头、SW1 位号压在开关符号 → `sch_SourcePrimitiveComponent.updateAttribute({primitiveId, key:'Designator', x, y})` 移到符号上方（D 位号 y=738、SW1 y=280）。
+6. **HALF_OFFLINE 下 `getBomFile` 报错**（`Cannot read properties of undefined (reading 'uuid')`）→ BOM 由导出的 `.enet` 中 `components[*].props` 生成。
+7. `modifySchematicPageTitleBlock` 返回 `true` 但标题栏字段未写入（重读仍为空）→ 标题栏暂保持默认（绘制/审核为空），未强改。
+
+## 6. 交付物（output/）
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| `case1_netlist.enet` | 56,625 B | 网表（JLCEDA 格式） |
-| `case1_bom.csv` | 1,680 B | BOM（17 个元件 / 9 类料，全部带立创编号） |
-| `case1_schematic.png` | 151,477 B | 原理图截图（A4，含导线与网络名） |
-| `case1_1s_5v2a.epro2` | 94,849 B | 工程导出包（可导入编辑器；含 .epru + 缩略图） |
-| `case1_1s_5v2a.epru` | 619,715 B | 工程源码（DOCHEAD 流，1844 records）；`format validate` → ok:false（见 §9） |
+| `MakitaPD_C1_1S_5V2A.eprj3/` | ~767 KB | **原生 .eprj3 工程文件夹**（含 `sch/Schematic1/P1.esch2`、ecfg、pcb/panel） |
+| `case1_netlist.enet` | 56,665 B | 网表（JLCEDA） |
+| `case1_bom.csv` | ~1.7 KB | BOM 17 元件 / 9 类料，全部带立创编号（由 enet 生成，UTF-8 BOM） |
+| `case1_schematic.png` | 148,431 B | 原理图 A4（含电源符号、信号标签、位号+值） |
 
-## 8. 备注 / 已知限制
+## 7. 备注
 
-- 客户端为 **ONLINE 模式**（`mode switch` 被锁，无法切离线/半离线），工程存在云端；本地交付用 `.epro2` 导出包，非 `.eprj3` 文件夹（`.eprj3` 文件夹需离线/半离线模式）。
-- 原理图采用"带 net 名短导线"的风格（Source API 直写），布局较紧凑、网络标签未单独绘制，但网表/Drc 已核验正确。
-- 未用引脚（Type-C D+/D−/SBU）已设 No-Connect，属「有意不用」。
-
-## 9. 事后复盘（19:42 用户反馈"看不到导线" → 修复）
-
-- **现象**：GUI 打开工程只见 17 个元件、无导线；GUI 会话取网表 `pinInfoMap[*].net` 全为空串（17 元件全在、49 条导线全丢）。
-- **根因**：首次加完 49 条导线后**漏调 `eda.sch_Document.save()`** 就 `session close --destroy`。组件因中途自动保存留下来，导线未落盘被丢弃。`--destroy` 会丢弃未保存的编辑。
-- **修复**：在 GUI 会话（工程已打开）重放同一份 49 条导线 → `await eda.sch_Document.save()` → `waitForAllDocsConsistent`；复核网表：49/55 引脚有 net（6 个即有意不用的 J1 脚为空）、VBUS = U1.1/C1.1/J1.A4B9/J1.B4A9、GND 18 脚；`sch_Drc.check` → 0 error / 0 warning。随后重新导出下表全部交付物（上表尺寸已更新）。
-- **新发现（校验差异）**：重开工程后再导出，`.epru` 里 6 条 `NO_CONNECT` ATTR 记录被云端保存精简（缺 `keyVisible/valueVisible/rotation/color/...` 必填字段），`format validate` 报 70 条 `SCHEMA_REQUIRED`。编辑器加载时会自动补默认值，DRC/网表/打开均正常；旧导出（同会话内、未进云端）曾 ok:true。**属平台对 API-created NO_CONNECT 属性的云存储规范化现象，不要为过校验删除 no-connect（会让 DRC 回到 6 条 CHECKFLOATPIN 告警）**。
-- **重复工程**：首次重试还多建了一个空工程 `MakitaPD_C1_1S_5V2A`（uuid 9aea5ce2…，1 张空原理图），用户当时打开的是它 → 空白。`deleteProject`/`modifyProjectFriendlyName` API 调用返回 false，留待 GUI 手动清理。
-- **导出的工程包**当前名为 `MakitaPD C1 Test.epru`（zip 内）；项目内部名尚未改回规范名（rename 失败）。
+- 全图仅一个地网（GND）；无 AGND/PGND 分割，单点接地（0Ω/磁珠）不适用。
+- Type-C SHIELD 脚（SHELL 1–4）归 GND。
+- 与 v1（ONLINE 模式的 `.epro2/.epru`）相比，本版 `.eprj3` 文件夹为赛事要求的原生工程格式。
