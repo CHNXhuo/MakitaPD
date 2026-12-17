@@ -1,9 +1,9 @@
 ---
 name: eda-build
 description: >-
-  嘉立创EDA工程构建 Skill。编排官方 easyeda-cli，把 SPEC.md 变成可编辑、可打样的
-  .eprj3 工程：doctor 探测 → open 建会话 → doc api 查接口 → invoke 放元件/连网络
-  → 存盘。不重复造轮子，专注编排与顺序正确性。
+  嘉立创EDA工程构建 Skill。编排官方 easyeda-cli，把 SPEC.md 变成可编辑、可核验的原生工程：
+  doctor 探测 → open 建会话 → doc api 查接口 → invoke 建工程/放元件/连网络 → 导出交付物。
+  不重复造轮子，专注编排与顺序正确性。
   Trigger on: "画原理图", "建工程", "eda build", "放元件", "连网络",
   "生成eprj3", "自动画图".
 ---
@@ -14,34 +14,67 @@ description: >-
 
 ## 独立性声明
 
-本 Skill 只认 `SPEC.md`，不认具体项目名。任何符合 power-spec 输出的规格都能驱动它建工程。
+本 Skill 只认 `SPEC.md` 和一份"器件清单（含立创编号）"，不认具体项目名。任何符合 power-spec 输出的规格都能驱动它建工程。
 
 ## 依赖
 
 - 官方 `easyeda-cli` skill（已安装在 `~/.workbuddy/skills/easyeda-cli`）
-- 嘉立创EDA专业版桌面客户端 v4.1.70+，GUI 已开、已登录
+- 嘉立创EDA专业版桌面客户端 v4.1.128+（v41.2.1 旧版无 CLI），GUI 已开、已登录
 - 本仓库 `scripts/record_case.sh`（清环境变量 + 自动留证）
 
-## 工具调用顺序（可审计，每步留证）
+## 实测调用顺序（C1 实测通过，2026-12-17）
 
 ```
-1. doctor           → 确认 connected:true, versionMatch:true
-2. doc api --search → 查所需 API 的真实签名（不凭记忆）
-3. open --path      → 建会话，拿 sessionId（.eprj3 文件夹工程双向同步）
-4. invoke           → 在会话内执行 JS：createProject / 放元件 / 连网络
-5. 等待屏障         → waitForPersistReady（磁盘）/ waitForAllDocsConsistent（read model）
-6. 校验落盘         → 确认 .eprj3 目录与元件数
+0. doctor / mode query        → connected:true；记下当前 mode（本机为 ONLINE 云端工程）
+1. open --headless true       → 拿 sessionId（独立会话，不动你的 GUI 窗口）
+2. doc api --class-name X     → 先查签名再调用，不凭记忆
+3. invoke（建工程）：
+   createProject(唯一名) → projectUuid      ← 立刻写进 run.log / state
+   openProject(projectUuid) + waitForReady(projectUuid)
+   createSchematic() → schematicUuid
+   getSchematicInfo(schematicUuid) → 取 pages[].name 与页面 document uuid
+   ☆ 重试时先判断工程是否已建（看 run.log 里的 uuid），别再 createProject
+4. 放元件（Source API）：
+   lib_Device.getByLcscIds('Cxxxxx') → 核对器件（search 的编号不可靠）
+   lib_Device.get(devUuid, libUuid) → symbolUuid / subPartNames[0]
+   sch_SourcePrimitiveComponent.add({
+     projectId, schematicName, pageName, libraryUuid, name, subPartName,
+     designator, x, y, rotation
+   })
+5. 连网络：
+   sch_SourcePrimitiveComponent.get({..., designator}) → 读回每个 pin 的绝对坐标 (pin.x, pin.y)
+   每个要连的 pin 往外画 15 单位短导线（stub），并直接带 net 名：
+   sch_SourcePrimitiveWire.add({..., line:[[x,y],[ex,ey]], net:'NETNAME'})
+   不同 net 的 stub 端点不得重合（先算碰撞；C1 就撞过一对，缩短后避开）
+6. 校验前必须先开文档：
+   DMT_EditorControl.openDocument(documentUuid)
+   DMT_EditorControl.waitForDocumentReady(documentUuid, 20000)
+   sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 })
+   sch_Netlist.getNetlist('JLCEDA') → 逐引脚核对（components[].pinInfoMap[pin].net）
+7. DRC：sch_Drc.check(true, false, true)
+8. 导出交付物（File 不能直接落盘，见下）：
+   sch_ManufactureData.getNetlistFile('name','JLCEDA')
+   sch_ManufactureData.getBomFile('name','csv')
+   sch_ManufactureData.getPngFile('name')
+   sys_FileManager.getProjectFileByProjectUuid(projectUuid) → .epro2（zip，含 .epru）
+   → arrayBuffer() → base64 → 回传 → 本地解码写盘
+9. session close --session <id> --destroy
+   （ONLINE 云端自动保存；C1 实测关会话后重开，17 元件/网表仍在）
 ```
 
-## 关键规范（来自官方 skill，本项目遵守）
+## 实测硬约束（C1 踩出来的坑，必须遵守）
 
-- **先发现后行动**：每个 API 签名用 `doc api --class-name <Class> --method-name <method>` 现查，不抄记忆。
-- **用 Source API**（v4.1.83+）：`sch_SourcePrimitiveComponent.add` / `sch_SourcePrimitiveWire.add`，比画布 API 快且不依赖当前页。
-- **完整身份三元组**：projectId + schematicName + pageName，从 DMT API 读，不猜。
-- **等待屏障**：写操作后 `waitForPersistReady`（磁盘）和 `waitForAllDocsConsistent`（网表/DRC 前）独立等待，不可省。
-- **连线字面化**：线端点必须精确匹配，水平/垂直，跨越不自动连接。
-- **只用正斜杠路径**，写文件只在 `SYS_FileSystem.getProjectsPaths()` 允许的根目录内。
-- **会话用后即关**：`session close --session <id> --destroy`，不碰 origin:user 的窗口。
+- **两套 UUID 别混**：`schematicUuid` ≠ 页面 `documentUuid`。不 `openDocument(documentUuid)` 直接取网表会返回空。
+- **`createProject` 不会自动打开工程**：不 `openProject` 时 `createSchematic()` 返回 `undefined`。
+- **重试必须幂等**：每次都 `createProject` 会让云端多出空工程——C1 因此多建了一个空的 `MakitaPD_C1_1S_5V2A`，在 GUI 里打开正是空白。建完 uuid 立刻记录。
+- **`getAllProjectsUuid()` 在新的 headless 会话返回 `[]`**：不能靠它判重/找回工程，恢复靠 run.log 里记下的 uuid。
+- **ONLINE 模式没有 `.eprj3` 文件夹**：`mode switch` 被锁（`MODE_SWITCH_LOCKED`）。只能导出 `.epro2`（zip：`project2.json` + `.epru`）。要 `.eprj3` 须离线/半离线模式，目前未打通。
+- **`saveFile` 会弹保存对话框**：headless 不可用，一律 `arrayBuffer → base64 → 本地写`；base64 转换按 0x8000 分块，避免栈溢出。
+- **`getDocumentSource()` 的文本不能当校验源**：`format validate` 报缺 META 等 67 项；用 `.epro2` 里的 `.epru`，实测 `format validate` 返回 `ok:true`。
+- **BOM CSV 是 UTF-16LE**（带 BOM），解码时要注意。
+- **引脚过滤用 `pinNumber`**（如 `A6/A7/A8/B6/B7/B8`），不要用 `pinName`（`DP1/DN1/…`）。
+- **大输出别直接喷 stdout**：导出/网表 base64 先重定向到临时文件再解析，避免上下文被撑爆。
+- **调用参数**：`invoke --session <id> --code-file <file> --timeout <ms>`；批量写操作给足超时（C1 的 49 条线给了 120s）。
 
 ## Windows 环境（本机坑，必须遵守）
 
@@ -56,13 +89,18 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 | 现象 | 处理 |
 |---|---|
 | `doctor` connected:false | 提示用户开 GUI，不盲目重试 |
-| versionMatch:false | 提示重启编辑器 |
-| invoke REQUEST_TIMEOUT | 提高 --timeout，拆分批次，不重复执行有副作用的步骤 |
-| 写盘后读到的还是旧值 | 补等待屏障，不判定为写失败 |
+| `createSchematic()` 返回 undefined | 工程还没 open：先 `openProject(uuid)` + `waitForReady(uuid)` |
+| `getNetlist()` 返回空 | 还没 `openDocument(documentUuid)` + `waitForDocumentReady`；或未 `waitForAllDocsConsistent` |
+| invoke REQUEST_TIMEOUT | 提高 `--timeout`，拆分批次；有副作用的步骤（createProject/add）重试前先查状态，避免重复 |
+| 写后读到旧值 | 补等待屏障，不判定为写失败 |
+| 元件引脚坐标对不上 | 用 `sch_SourcePrimitiveComponent.get({designator})` 读回的绝对坐标，不要用 symbol geometry 自己推 |
 
 ## 量化自检
 
 - [ ] 每步调用都有留证记录（时间戳+命令+输出）
-- [ ] 元件数与 SPEC 器件清单偏差 0
-- [ ] .eprj3 目录存在且可被编辑器打开
+- [ ] `run.log` 里记下了 projectUuid / schematicUuid / documentUuid
+- [ ] 元件数与 SPEC 器件清单偏差 0，设计位号无重复
+- [ ] 每条 stub 的端点无跨 net 碰撞；网表逐引脚核对通过
+- [ ] 交付物齐全（网表/BOM/原理图/工程包/源码校验 ok:true）
 - [ ] 会话已正确关闭（无残留 CLI 窗口）
+- [ ] 已知瑕疵：C1 的 PNG 有标签重叠（元件间距偏小，纯视觉，不影响电气）；布局建议元件间距 ≥80、标签朝外

@@ -1,73 +1,100 @@
 ---
 name: eda-verify
 description: >-
-  电气校验与闭环复验 Skill。对 .eprj3 工程跑 ERC/DRC、导出网表/BOM/制造文件，
-  逐项对照 SPEC.md 核验，不通过则在原工程上做增量改版并复验。通用校验流程。
+  电气校验与闭环复验 Skill。对原理图工程跑 DRC、取网表、导出 BOM/工程包，
+  逐项对照 SPEC.md 核验，不通过则定位回改并复验。通用校验流程。
   Trigger on: "DRC", "ERC", "电气校验", "验收", "网表导出", "复验",
   "增量改版", "eda verify".
 ---
 
 # EDA Verify — 校验与闭环复验
 
-工作流最后一道关：确认工程**电气正确、交付完整、与规格一致**，并在需求变更时做增量改版而非推倒重来。
+工作流最后一道关：确认工程**电气正确、交付完整、与规格一致**，不通过则定位回改并复验。
 
 ## 独立性声明
 
-本 Skill 的校验逻辑（ERC/DRC → 导出 → 对照规格 → 增量改）适用于任何 `.eprj3` 工程，不限于本项目。
+本 Skill 的校验逻辑（打开文档 → DRC → 网表核对 → 导出 → 对照规格）适用于任何嘉立创EDA工程，不限于本项目。
 
 ## 依赖
 
-- 官方 easyeda-cli skill（`SCH_Drc` / 网表 / BOM 导出 API）
+- 官方 easyeda-cli skill（`SCH_Drc` / `SCH_Netlist` / `SCH_ManufactureData` / `SYS_FileManager`）
 - `SPEC.md`（对照基准，来自 power-spec）
 - `scripts/record_case.sh`
 
-## 校验流程
+## 校验流程（C1 实测通过，2026-12-17）
 
 ```
-1. ERC/DRC     → 取 error/warning 列表
-2. 导出         → 网表 + BOM + 制造文件（Gerber/STEP 视需要）
-3. 规格对照     → 逐项核对 SPEC.md 的参数与元件清单
-4. 判定         → 全通过则出报告；否则定位问题 → 增量改 → 回到 1
+0. 先让编辑器打开文档（关键，否则网表为空）：
+   DMT_EditorControl.openDocument(documentUuid)
+   DMT_EditorControl.waitForDocumentReady(documentUuid, 20000)
+   sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 })
+1. DRC：sch_Drc.check(true, false, true)
+   → 返回数组，逐条看 type；区分 error / warning
+2. 处理"有意不用"的引脚告警：
+   CHECKFLOATPIN 常见于 Type-C 的 D+/D−/SBU 等
+   → sch_SourcePrimitiveComponent.get({designator}) 取 primitiveId 与 pins
+   → 按 pinNumber 筛（A6/A7/A8/B6/B7/B8），用 pinId 调：
+     SCH_SourcePin.setNoConnect({
+       projectId, schematicName, pageName, primitiveId, pinId, noConnect: true
+     })
+   → 重跑 sch_Drc.check，直到 error=0、warning=0
+3. 取网表核对：
+   sch_Netlist.getNetlist('JLCEDA') → JSON
+   取 components[].pinInfoMap[pin].net，按 SPEC 的网络表逐引脚比对
+4. 导出交付物（File 不落盘，统一 base64 回传再本地写）：
+   sch_ManufactureData.getNetlistFile('name', 'JLCEDA')  → .enet
+   sch_ManufactureData.getBomFile('name', 'csv')          → CSV（UTF-16LE）
+   sch_ManufactureData.getPngFile('name')                 → PNG（复核用）
+   sys_FileManager.getProjectFileByProjectUuid(projectUuid) → .epro2（zip）
+   把 .epro2 里的 .epru 解出来再跑：
+   lceda-pro format validate --file xxx.epru   → 期望 ok:true
+5. 判定：全通过出报告；否则定位问题 → 回 eda-build 增量修 → 回到 1
 ```
 
 ## 量化判定标准
 
 | 项 | 通过标准 |
 |---|---|
-| ERC | error = 0（warning 逐条说明） |
-| DRC | error = 0（warning 逐条说明） |
-| 网表 | 导出成功，网络数与 SPEC 一致 |
-| BOM | 导出成功，器件数/立创编号齐全 |
-| 规格一致 | SPEC 五类参数逐项对照，偏差 0 |
-| 交付完整 | 网表+BOM+制造文件齐全 |
+| DRC | error = 0；warning 逐条说明（C1 通过：0 error / 0 warning） |
+| 网表 | 导出成功，`pinInfoMap` 逐引脚与 SPEC 网络表一致 |
+| BOM | 导出成功，器件数/位号/立创编号齐全（C1：17 元件 / 9 类料） |
+| 源码合规 | `.epru` 经 `format validate` 返回 ok:true |
+| 规格一致 | SPEC 关键参数与器件清单逐项对照，偏差 0 |
+| 交付完整 | 网表 + BOM + 原理图 PNG + 工程包（.epro2）+ 校验日志 |
+| 产物格式 | ONLINE 模式：`.epro2` + `.epru`（无 `.eprj3`）；离线模式才产出 `.eprj3` |
 
 ## 增量改版（需求变更时）
 
-审核明确看重"改需求不推倒重来"。变更时：
+变更时：
 
 1. **锁定未变约束**：SPEC 中未受影响的参数标记为锁定，不得重算；
-2. **只改依赖链下游**：如仅输出电压从 5V→6V，则只重算该档位的采样电阻/反馈分压，拓扑和主控不变；
-3. **复验**：对改动部分重跑 ERC/DRC + 规格对照，确认未引入新问题；
+2. **只改依赖链下游**：如仅输出电压 5V→6V，只重算该档位反馈/采样，拓扑与主控不变；
+3. **复验**：改动部分重跑 DRC + 网表核对 + 规格对照；
 4. **留证**：变更前后对比写进验证报告。
 
 ## 异常处理
 
 | 现象 | 处理 |
 |---|---|
+| `getNetlist()` 返回空 | 先 `openDocument(documentUuid)` + `waitForDocumentReady` + `waitForAllDocsConsistent`，再取 |
 | DRC 有 error | 定位到具体网络/器件，回 eda-build 增量修，不忽略 |
-| DRC warning | 逐条评估，可接受的写明理由，不可接受的当 error 处理 |
-| 导出失败 | 检查路径是否在允许根目录，检查 `.eprj3` 是否已存盘 |
-| 读到的网表是旧值 | 补 `waitForAllDocsConsistent` 屏障后重读 |
-| 规格对照不符 | 判定是画图错误还是规格错误，分别回到对应 Skill |
+| DRC warning（`CHECKFLOATPIN`） | 若为有意不用引脚：`SCH_SourcePin.setNoConnect`（按 pinNumber 找 pinId）；否则当 error 处理 |
+| 导出拿到的是 File 对象而非内容 | 用 `arrayBuffer()` 分块转 base64 回传，本地写盘；`saveFile` 会弹窗不能用 |
+| BOM 打开乱码 | UTF-16LE 解码 |
+| `format validate` 对 `getDocumentSource()` 输出报错 | 缺 META 等 67 项，非规范导出；改用 `.epro2` 内的 `.epru` 校验（C1 实测 ok:true） |
+| 想导出 `.eprj3` 但切换模式被拒 | ONLINE 模式 `mode switch` 锁死（`MODE_SWITCH_LOCKED`）；ONLINE 交付用 `.epro2`，`.eprj3` 需离线模式 |
+| 网表读到的仍是旧值 | 补 `waitForAllDocsConsistent` 后重读 |
 
-## 输出：`VERIFY.md`
+## 输出：`VERIFY.md`（或 `run.log` 的校验段）
 
-含 ERC/DRC 结果、导出清单、规格对照表（逐项 PASS/FAIL）、遗留问题、增量改版记录（若有）。
+含 DRC 结果、网表逐引脚核对、导出清单、规格对照表（逐项 PASS/FAIL）、遗留问题、增量改版记录（若有）。
 
 ## 量化自检
 
-- [ ] ERC/DRC error = 0 或有逐条说明
-- [ ] 四类交付物齐全
-- [ ] SPEC 五类参数对照齐全率 100%
+- [ ] DRC error = 0 或有逐条说明
+- [ ] 网表逐引脚核对通过（不是只看有输出）
+- [ ] 交付物齐全：网表 / BOM / PNG / 工程包 / run.log
+- [ ] `.epru` 通过 `format validate`
+- [ ] SPEC 关键参数对照齐全率 100%
 - [ ] 若发生变更，锁定约束未被改动（对比记录为证）
 - [ ] 每步校验都有留证
