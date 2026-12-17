@@ -1358,6 +1358,18 @@
             }
         },
         "netRule": {
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
             "LED1": {
                 "net": "LED1",
                 "ruleMap": {
@@ -1366,12 +1378,6 @@
             },
             "LED1_AN": {
                 "net": "LED1_AN",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "GND": {
-                "net": "GND",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1400,8 +1406,14 @@
                     "TrackPhysics": ""
                 }
             },
-            "VBUS": {
-                "net": "VBUS",
+            "VOUT": {
+                "net": "VOUT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SW": {
+                "net": "SW",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1412,8 +1424,8 @@
                     "TrackPhysics": ""
                 }
             },
-            "VOUT": {
-                "net": "VOUT",
+            "KEY": {
+                "net": "KEY",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1426,18 +1438,6 @@
             },
             "CC2": {
                 "net": "CC2",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "KEY": {
-                "net": "KEY",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "SW": {
-                "net": "SW",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
