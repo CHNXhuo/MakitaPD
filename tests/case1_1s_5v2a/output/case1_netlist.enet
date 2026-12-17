@@ -718,78 +718,6 @@
                 }
             }
         },
-        "gge9": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "d62aee65e3c58955",
-                "Footprint": "5a5c9cccc0162ddb",
-                "PCB Layer": "Default",
-                "Symbol": "2aebb1dab5636c2f",
-                "Designator": "SW1",
-                "Unique ID": "gge9",
-                "LCSC Part Name": "6*3.6*2.5mm 立贴 轻触开关",
-                "Supplier Part": "C318938",
-                "Manufacturer": "XKB Connection(中国星坤)",
-                "Manufacturer Part": "TS-1101-C-W",
-                "Supplier Footprint": "SMD,6x3.6mm",
-                "JLCPCB Part Class": "Extended Part",
-                "Datasheet": "https://item.szlcsc.com/datasheet/TS-1101-C-W/300030.html",
-                "Supplier": "LCSC",
-                "3D Model": "0fd6340cfb7d45bfbbb5f8576d023f85",
-                "3D Model Title": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W",
-                "3D Model Transform": "315.232,145.669,0,0,0,0,0,0,0",
-                "Circuit": "单刀单掷",
-                "Actuator Style": "矩形按钮",
-                "Operating Force": "2.6N",
-                "Mounting Type": "立贴",
-                "Length": "6mm",
-                "Width": "3.6mm",
-                "Switch Height": "2.5mm",
-                "with Bracket": "不带支架",
-                "Contact Current": "50mA",
-                "Voltage Rating": "12V",
-                "Actuator/Cap Color": "-",
-                "With Lamp": "无",
-                "IP Rating": "-",
-                "Termination Style": "-",
-                "Life": "5万次",
-                "Operating Temperature": "-30℃~+85℃",
-                "Name": "={Manufacturer Part}",
-                "Description": "电路结构:单刀单掷;按钮形状:矩形按钮;作用力:2.6N;安装方式:立贴;开关长度:6mm;开关宽度:3.6mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:5万次;",
-                "Reuse Block": "",
-                "Group ID": "",
-                "Channel ID": "$1I19",
-                "DeviceName": "TS-1101-C-W",
-                "FootprintName": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "KEY",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
         "gge10": {
             "props": {
                 "Add into BOM": "yes",
@@ -1328,6 +1256,78 @@
                     }
                 }
             }
+        },
+        "gge18": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d62aee65e3c58955",
+                "Footprint": "5a5c9cccc0162ddb",
+                "PCB Layer": "Default",
+                "Symbol": "2aebb1dab5636c2f",
+                "Designator": "SW1",
+                "Unique ID": "gge18",
+                "Name": "={Manufacturer Part}",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I62",
+                "LCSC Part Name": "6*3.6*2.5mm 立贴 轻触开关",
+                "Supplier Part": "C318938",
+                "Manufacturer": "XKB Connection(中国星坤)",
+                "Manufacturer Part": "TS-1101-C-W",
+                "Supplier Footprint": "SMD,6x3.6mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TS-1101-C-W/300030.html",
+                "Supplier": "LCSC",
+                "3D Model": "0fd6340cfb7d45bfbbb5f8576d023f85",
+                "3D Model Title": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W",
+                "3D Model Transform": "315.232,145.669,0,0,0,0,0,0,0",
+                "Circuit": "单刀单掷",
+                "Actuator Style": "矩形按钮",
+                "Operating Force": "2.6N",
+                "Mounting Type": "立贴",
+                "Length": "6mm",
+                "Width": "3.6mm",
+                "Switch Height": "2.5mm",
+                "with Bracket": "不带支架",
+                "Contact Current": "50mA",
+                "Voltage Rating": "12V",
+                "Actuator/Cap Color": "-",
+                "With Lamp": "无",
+                "IP Rating": "-",
+                "Termination Style": "-",
+                "Life": "5万次",
+                "Operating Temperature": "-30℃~+85℃",
+                "Description": "电路结构:单刀单掷;按钮形状:矩形按钮;作用力:2.6N;安装方式:立贴;开关长度:6mm;开关宽度:3.6mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:5万次;",
+                "DeviceName": "TS-1101-C-W",
+                "FootprintName": "SW-SMD_L6.0-W3.3-LS8.0_TS-1101-C-W"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
         }
     },
     "designRule": {
@@ -1364,38 +1364,14 @@
                     "TrackPhysics": ""
                 }
             },
-            "KEY": {
-                "net": "KEY",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "SW": {
-                "net": "SW",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "CC1": {
-                "net": "CC1",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
-            "CC2": {
-                "net": "CC2",
-                "ruleMap": {
-                    "TrackPhysics": ""
-                }
-            },
             "LED1_AN": {
                 "net": "LED1_AN",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
             },
-            "LED2_AN": {
-                "net": "LED2_AN",
+            "GND": {
+                "net": "GND",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1406,8 +1382,8 @@
                     "TrackPhysics": ""
                 }
             },
-            "LED3_AN": {
-                "net": "LED3_AN",
+            "LED2_AN": {
+                "net": "LED2_AN",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1418,8 +1394,8 @@
                     "TrackPhysics": ""
                 }
             },
-            "GND": {
-                "net": "GND",
+            "LED3_AN": {
+                "net": "LED3_AN",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
@@ -1438,6 +1414,30 @@
             },
             "VOUT": {
                 "net": "VOUT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CC1": {
+                "net": "CC1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CC2": {
+                "net": "CC2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY": {
+                "net": "KEY",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SW": {
+                "net": "SW",
                 "ruleMap": {
                     "TrackPhysics": ""
                 }
