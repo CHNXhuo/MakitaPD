@@ -58,12 +58,17 @@ description: >-
    sch_ManufactureData.getPngFile('name')
    sys_FileManager.getProjectFileByProjectUuid(projectUuid) → .epro2（zip，含 .epru）
    → arrayBuffer() → base64 → 回传 → 本地解码写盘
-9. session close --session <id> --destroy
-   （ONLINE 云端自动保存；C1 实测关会话后重开，17 元件/网表仍在）
+9. 保存（必须！否则 --destroy 丢弃未保存编辑）：
+   await eda.sch_Document.save();
+   await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 });
+   保存后重取一次网表，确认 pinInfoMap[*].net 非空，再导出交付物
+10. session close --session <id> --destroy
+   （已 save 的云端工程不会丢；C1 实测：忘 save 时 49 条导线全丢、只剩元件）
 ```
 
 ## 实测硬约束（C1 踩出来的坑，必须遵守）
 
+- **写完必须显式 `save()` 再 `--destroy`**：`--destroy` 丢弃未保存编辑。C1 第一次因漏 `sch_Document.save()`，元件（自动保存）留下、49 条导线全丢——GUI 只见元件无导线、网表 net 全空；删掉重来浪费时间。
 - **两套 UUID 别混**：`schematicUuid` ≠ 页面 `documentUuid`。不 `openDocument(documentUuid)` 直接取网表会返回空。
 - **`createProject` 不会自动打开工程**：不 `openProject` 时 `createSchematic()` 返回 `undefined`。
 - **重试必须幂等**：每次都 `createProject` 会让云端多出空工程——C1 因此多建了一个空的 `MakitaPD_C1_1S_5V2A`，在 GUI 里打开正是空白。建完 uuid 立刻记录。
@@ -91,6 +96,8 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 | `doctor` connected:false | 提示用户开 GUI，不盲目重试 |
 | `createSchematic()` 返回 undefined | 工程还没 open：先 `openProject(uuid)` + `waitForReady(uuid)` |
 | `getNetlist()` 返回空 | 还没 `openDocument(documentUuid)` + `waitForDocumentReady`；或未 `waitForAllDocsConsistent` |
+| 重开后只剩元件、无导线 / net 全空 | 漏了 `sch_Document.save()`：重建导线后务必 save；不要只加不存 |
+| 工程列表多出空工程 | 重试又 `createProject` 了：用 run.log 里的 uuid 复用，别重复建 |
 | invoke REQUEST_TIMEOUT | 提高 `--timeout`，拆分批次；有副作用的步骤（createProject/add）重试前先查状态，避免重复 |
 | 写后读到旧值 | 补等待屏障，不判定为写失败 |
 | 元件引脚坐标对不上 | 用 `sch_SourcePrimitiveComponent.get({designator})` 读回的绝对坐标，不要用 symbol geometry 自己推 |
@@ -102,5 +109,6 @@ env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS lceda-pro <cmd>
 - [ ] 元件数与 SPEC 器件清单偏差 0，设计位号无重复
 - [ ] 每条 stub 的端点无跨 net 碰撞；网表逐引脚核对通过
 - [ ] 交付物齐全（网表/BOM/原理图/工程包/源码校验 ok:true）
+- [ ] 关会话前已 `sch_Document.save()` 且重取网表确认 net 非空（不能只看元件数）
 - [ ] 会话已正确关闭（无残留 CLI 窗口）
 - [ ] 已知瑕疵：C1 的 PNG 有标签重叠（元件间距偏小，纯视觉，不影响电气）；布局建议元件间距 ≥80、标签朝外

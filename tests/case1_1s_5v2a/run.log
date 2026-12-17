@@ -75,12 +75,21 @@
 |---|---|---|
 | `case1_netlist.enet` | 56,625 B | 网表（JLCEDA 格式） |
 | `case1_bom.csv` | 1,680 B | BOM（17 个元件 / 9 类料，全部带立创编号） |
-| `case1_schematic.png` | 151,321 B | 原理图截图（A4） |
-| `case1_1s_5v2a.epro2` | 58,320 B | 工程导出包（可导入编辑器） |
-| `case1_1s_5v2a.epru` | 628,373 B | 工程源码（DOCHEAD 流）；`format validate` → `value.ok:true`（1869 records） |
+| `case1_schematic.png` | 151,477 B | 原理图截图（A4，含导线与网络名） |
+| `case1_1s_5v2a.epro2` | 94,849 B | 工程导出包（可导入编辑器；含 .epru + 缩略图） |
+| `case1_1s_5v2a.epru` | 619,715 B | 工程源码（DOCHEAD 流，1844 records）；`format validate` → ok:false（见 §9） |
 
 ## 8. 备注 / 已知限制
 
 - 客户端为 **ONLINE 模式**（`mode switch` 被锁，无法切离线/半离线），工程存在云端；本地交付用 `.epro2` 导出包，非 `.eprj3` 文件夹（`.eprj3` 文件夹需离线/半离线模式）。
 - 原理图采用"带 net 名短导线"的风格（Source API 直写），布局较紧凑、网络标签未单独绘制，但网表/Drc 已核验正确。
 - 未用引脚（Type-C D+/D−/SBU）已设 No-Connect，属「有意不用」。
+
+## 9. 事后复盘（19:42 用户反馈"看不到导线" → 修复）
+
+- **现象**：GUI 打开工程只见 17 个元件、无导线；GUI 会话取网表 `pinInfoMap[*].net` 全为空串（17 元件全在、49 条导线全丢）。
+- **根因**：首次加完 49 条导线后**漏调 `eda.sch_Document.save()`** 就 `session close --destroy`。组件因中途自动保存留下来，导线未落盘被丢弃。`--destroy` 会丢弃未保存的编辑。
+- **修复**：在 GUI 会话（工程已打开）重放同一份 49 条导线 → `await eda.sch_Document.save()` → `waitForAllDocsConsistent`；复核网表：49/55 引脚有 net（6 个即有意不用的 J1 脚为空）、VBUS = U1.1/C1.1/J1.A4B9/J1.B4A9、GND 18 脚；`sch_Drc.check` → 0 error / 0 warning。随后重新导出下表全部交付物（上表尺寸已更新）。
+- **新发现（校验差异）**：重开工程后再导出，`.epru` 里 6 条 `NO_CONNECT` ATTR 记录被云端保存精简（缺 `keyVisible/valueVisible/rotation/color/...` 必填字段），`format validate` 报 70 条 `SCHEMA_REQUIRED`。编辑器加载时会自动补默认值，DRC/网表/打开均正常；旧导出（同会话内、未进云端）曾 ok:true。**属平台对 API-created NO_CONNECT 属性的云存储规范化现象，不要为过校验删除 no-connect（会让 DRC 回到 6 条 CHECKFLOATPIN 告警）**。
+- **重复工程**：首次重试还多建了一个空工程 `MakitaPD_C1_1S_5V2A`（uuid 9aea5ce2…，1 张空原理图），用户当时打开的是它 → 空白。`deleteProject`/`modifyProjectFriendlyName` API 调用返回 false，留待 GUI 手动清理。
+- **导出的工程包**当前名为 `MakitaPD C1 Test.epru`（zip 内）；项目内部名尚未改回规范名（rename 失败）。
