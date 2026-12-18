@@ -11,3 +11,8 @@ desktop.ini
 __pycache__/
 _extract_tmp.py
 _ds_text.txt
+
+# CLI working temp & pre-change backups (kept locally, not committed)
+.worktmp/
+*.bak_20*
+*.bak_*/

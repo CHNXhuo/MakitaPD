@@ -140,3 +140,18 @@ A4 横向（1170×825）从左到右分区，元件中心间距≥100：
   - PNG 目视：Type-C 的 VBUS/GND 均有实线接到总线，无悬空。
 - 交付物已用该版覆盖 `output/` 的 `.eprj3/`、`case1_schematic.png`、`case1_netlist.enet`（网表 56.7KB）。工程包来自 `projects/C1_user_check`（用户当前打开的版本）。
 - 说明：IP5306 拓扑本就正确（VBUS→VIN 只充电；BAT 储能；BAT→SW+L1→VOUT 升压输出），本次只修 J1 接线，未改拓扑/位号/封装/布局。
+
+---
+
+## v7 · 2026-12-18 11:19–11:30 封装统一：R1-3/D1-3 由 0603 改 0805（对齐项目 0805 策略）
+
+- 背景：用户发现 C1 BOM 里 R1/R2/R3（1kΩ）、D1/D2/D3（红灯）仍是 0603，与项目已定 0805 统一策略（`工程说明.md` §B.5、`power-spec/references/makitaPD140-brief.md`）不符——C1 作为 IP5306 独立案例当初照官方默认取 0603，漏同步。R4/R5/C1-C3 本就 0805，属混装。
+- 0805 替代料（系统库 `getByLcscIds` 核对，未编造）：
+  - 1kΩ 电阻：`0805W8F1001T5E`，立创 **C17513**，厚声（原 0603 的 C21190 同厂同阻值，仅封装升级；两封装共用同一符号几何，引脚绝对坐标一致）。
+  - 红灯 LED：`KT-0805R`，立创 **C2295**，KENTO（原 KT-0603R/C2286 同系列）。
+- 做法（关键坑）：
+  - 电阻 R1/R2/R3：符号几何兼容，直接 `sch_SourcePrimitiveComponent.replace({libraryUuid:'0819f05c…',name:'0805W8F1001T5E',primitiveId})` 成功，引脚坐标不变（545/585）。
+  - LED D1/D2/D3：`replace` 被 **REPLACE_REJECTED** 拒绝（"符号外框宽度 0603=21 / 0805=27，偏差>5%"；候选 GL0805UR01/SF-Red/CGL 等均因符号几何被拒；`update` 改属性会触发 ATTRMATCHCODE warn，不可取）。改用 **remove 旧件 + add 新件**：实测 0805 LED 符号引脚相对原点 y 偏移 = -14、x 偏移 ±20（与 0603 的 x 相同），故把新 LED 原点下移 14（D1 y624/D2 y589/D3 y549），引脚精确落回原导线端点（D1 505/545@610 等），**导线一根未动**。
+  - 注意：`KT-0805R` 落盘后 COMPONENT 的 partId 是 `E6C0805UR.1`（库符号 subPart 名），是正常绑定，不是错件；旧 KT-0603R COMPONENT 已 0。
+- 校验：17 器件 / 全部引脚网络与 v6 逐脚比对 **完全一致**（PIN NETS MATCH=True，纯改封装不动电气）；`sch_Drc.check(true,false,true)`=**0**（0 error/0 warning）；保存并重取网表 nlLen=52991 非空。
+- 交付物已覆盖 `output/`：`.eprj3/`、`case1_netlist.enet`(55,910B)、`case1_bom.csv`(6 颗料号/封装更新)、`case1_schematic.png`(154,891B，位号/值无压线)。改前版本备份为 `*.bak_20261218_111927`。
