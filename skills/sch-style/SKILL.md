@@ -41,7 +41,7 @@ description: >-
 **符号不能直接贴到引脚坐标上**（网表该脚会为空）——必须从引脚先画一段短导线，符号锚点落在导线端点上。
 导线 net 名保留（断网用）；电源/地导线上的文字要**两处都做**才彻底消失（C1 v3 实测）：
 ① `sch_SourcePrimitiveAttribute.updateNetLabel({primitiveId:<NET属性id>, x:-500,y:-500})` 移出图页；② 在 `<page>.esch2` 里把该 `ATTR key="NET"` 的 `valueVisible` 改为 `false`（双向同步，等编辑器重载后生效）。只移坐标文字仍会显示。
-**GND 符号要显示"GND"文字**（像 `Cycling_MPPT` 那样）：`updateAttribute({primitiveId:<flag的primitiveId>, key:'Global Net Name', valueVisible:true, x, y, rotation:90})`——x/y 是文字相对符号的位置（如符号右侧 +10、竖排 rotation 90）。
+**⚠️ 不要给 `addNetFlag` 生成的电源/地符号强加"Global Net Name"文字**（C1 v4 实测）：`updateAttribute({primitiveId:<flag>, key:'Global Net Name', valueVisible:true, x, y, rotation:90})` 写入后 GUI 会弹 **"符号 Ground-GND 的部件 Ground-GND.1 没有内容"**，用户必须再手动修。GND 名字靠导线 net 名或短 stub 标签显示即可（用户手动定稿版 v5 就是这么做的）；**以用户手动版为准，不再自动加符号文字**。
 实测细节与改字踩坑见 §6。
 
 ## 2. 连线方式：直连优先，只有 MCU 允许"每脚网络标签"

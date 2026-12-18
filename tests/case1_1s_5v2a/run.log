@@ -117,3 +117,13 @@ A4 横向（1170×825）从左到右分区，元件中心间距≥100：
 - 校验：网表 17 器件 / 55 脚逐脚一致（J1 6 个 NC 空脚）；`sch_Drc.check(true,false,true)` 0；`save()` 后另开副本 `C1_v4check` 重载 DRC 仍 0/55 脚；导出 PNG 1191×846。
 - 踩坑：①删除合并后的导线组内部分段会残留旧几何并让相邻导线丢 net（`$1Nxxx`/CHECKFLOATPIN）→ 整页导线清空重连最稳；②移动 SW1 后再次用 `replace(0819f05c…, TS-1101-C-W)` 重绑（update 可能触发 MISSDEVICE），DRC 归零。
 - 交付物已同步：`output/MakitaPD_C1_1S_5V2A.eprj3/`、`output/case1_schematic.png`、`output/case1_netlist.enet`。
+
+---
+
+## v5 · 2026-12-18 10:50 用户手动修订版定为交付标准
+
+- 用户反馈：v4 自动加 GND 符号文字后 GUI 报 **"符号 Ground-GND 的部件 Ground-GND.1 没有内容"**，用户在嘉立创窗口手动改好（删掉/避开出错的 GND 符号文字、改用带网络名的短连接），明确"以我这版为标准"。
+- 定稿来源：用户当前 GUI 会话中的工程（内部 uuid `7acc0623…`，目录 `projects/C1_user_check`，P1.esch2 861,703B，标题栏改到 2026-12-18）。已从该会话导出 PNG（155,463B）与网表（58,941B）。
+- 交付物已用该版本覆盖 `output/` 下的 `.eprj3/`、`case1_schematic.png`、`case1_netlist.enet`。BOM 未变（17 元件 / 9 类料）。
+- 校验（如实记录）：17 器件 / 55 脚；电源/地/主功率网表连通正确（VBUS→C1.1/U1.1、BAT→C2.2/U1.6/L1.2/J2.1、VOUT→C3.2/U1.8/J3.1、GND 12 脚、CC1/CC2、LED 三链、KEY、SW 逐脚成对）；`sch_Drc.check(true,false,true)` 有 **18 条 warning**：6×SHOWFLOATING（J1 的 GND/VBUS 短 stub 悬空）、8×SHOWDANDLING（同组 J1 短 stub 悬空）、4×ONENETNAME（VBUS/BAT/VOUT 上重复网名文字）。**无 error/fatalError**。这是用户手动版现状，按用户要求保留，不再自动改动。
+- 经验（已写入 skill）：不要用 `updateAttribute` 给 `addNetFlag` 生成的 GND/Power 符号强加 `Global Net Name` 文字——GUI 会报"符号 Ground-GND 的部件 Ground-GND.1 没有内容"；GND 名字靠导线 net 名或短 stub 标签即可。
