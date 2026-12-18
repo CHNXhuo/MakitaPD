@@ -127,3 +127,16 @@ A4 横向（1170×825）从左到右分区，元件中心间距≥100：
 - 交付物已用该版本覆盖 `output/` 下的 `.eprj3/`、`case1_schematic.png`、`case1_netlist.enet`。BOM 未变（17 元件 / 9 类料）。
 - 校验（如实记录）：17 器件 / 55 脚；电源/地/主功率网表连通正确（VBUS→C1.1/U1.1、BAT→C2.2/U1.6/L1.2/J2.1、VOUT→C3.2/U1.8/J3.1、GND 12 脚、CC1/CC2、LED 三链、KEY、SW 逐脚成对）；`sch_Drc.check(true,false,true)` 有 **18 条 warning**：6×SHOWFLOATING（J1 的 GND/VBUS 短 stub 悬空）、8×SHOWDANDLING（同组 J1 短 stub 悬空）、4×ONENETNAME（VBUS/BAT/VOUT 上重复网名文字）。**无 error/fatalError**。这是用户手动版现状，按用户要求保留，不再自动改动。
 - 经验（已写入 skill）：不要用 `updateAttribute` 给 `addNetFlag` 生成的 GND/Power 符号强加 `Global Net Name` 文字——GUI 会报"符号 Ground-GND 的部件 Ground-GND.1 没有内容"；GND 名字靠导线 net 名或短 stub 标签即可。
+
+---
+
+## v6 · 2026-12-18 11:05 用户手动重接 J1 电源脚，C1 电气闭环（最终交付）
+
+- 背景：v5 定稿版网表核对发现 Type-C 座 J1 的 VBUS 脚（A4B9/B4A9）与 GND 脚（A1B12/B1A12 + 外壳 1/2/3/4）落在 `$1Nxxx` 自动网名上——USB 输入实际未接通（即 v5 保留的 14 条短 stub 悬空 warning 的真身）。用户得知后在 GUI 里删除旧短导线、手动重接。
+- 复核（只读，从用户 GUI 会话 37dbf303 导出）：
+  - J1 全部电源脚已并进正确网络：`A4B9/B4A9 → VBUS`；`A1B12/B1A12/1/2/3/4 → GND`；CC1/CC2 经 R4/R5(5.1k)→GND；A6/A7/A8/B6/B7/B8 保持 NC。
+  - 关键网络：VBUS=U1.1+J1.A4B9+J1.B4A9+C1.1；GND=U1.9+J1 六脚+R4/R5+C1/C2/C3+J2/J3+D1-3+SW1；BAT=U1.6+L1.2+C2.2+J2.1；VOUT=U1.8+C3.2+J3.1。
+  - `sch_Drc.check(true,false,true)` = **0**（v5 的 18 条 warning 全部消除）；`waitForAllDocsConsistent` = true。
+  - PNG 目视：Type-C 的 VBUS/GND 均有实线接到总线，无悬空。
+- 交付物已用该版覆盖 `output/` 的 `.eprj3/`、`case1_schematic.png`、`case1_netlist.enet`（网表 56.7KB）。工程包来自 `projects/C1_user_check`（用户当前打开的版本）。
+- 说明：IP5306 拓扑本就正确（VBUS→VIN 只充电；BAT 储能；BAT→SW+L1→VOUT 升压输出），本次只修 J1 接线，未改拓扑/位号/封装/布局。
