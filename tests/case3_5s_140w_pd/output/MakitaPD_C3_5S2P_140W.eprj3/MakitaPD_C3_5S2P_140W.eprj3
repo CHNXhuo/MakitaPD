@@ -13,7 +13,7 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "50aab33ae3ed1f36",
+  "default_sheet": "0c5d0e47f9f04f14b0906112873b8a58",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
@@ -31,8 +31,8 @@
         "name": "Schematic1",
         "board": "",
         "source": "",
-        "version": "1797574676290",
-        "updateTime": 1797574676290
+        "version": "1797598271355",
+        "updateTime": 1797598271355
       }
     },
     "sheets": {
@@ -42,8 +42,8 @@
         "schematic_uuid": "bf521ca7aebfae08",
         "zIndex": 1,
         "source": "",
-        "version": "1797574676290",
-        "updateTime": 1797574676290
+        "version": "1797598271355",
+        "updateTime": 1797598271355
       }
     },
     "pcbs": {
@@ -72,7 +72,7 @@
     "simulations": {}
   },
   "config": {
-    "defaultSheet": "50aab33ae3ed1f36",
+    "defaultSheet": "0c5d0e47f9f04f14b0906112873b8a58",
     "settings": {
       "UNIVERSAL": {
         "dataType": "UNIVERSAL",

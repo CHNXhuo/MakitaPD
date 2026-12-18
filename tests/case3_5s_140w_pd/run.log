@@ -96,3 +96,11 @@
 - 网表：导出成功，45 元件；逐脚核对原 44 元件网络 0 差异，新增 BAT1.1=GND、BAT1.2=BAT
 - PNG：1676x1191（A3）
 - 交付：case3_netlist.enet / case3_bom.csv（追加 BAT1）/ case3_schematic.png / MakitaPD_C3_5S2P_140W.eprj3
+
+=== V1.0.7 手工布局重排（2026-12-18）===
+- U1 旋转 90°（引脚分上下两排）；H 桥横向置于 IC 上方（Q1/Q3 高侧、Q2/Q4 低侧，L1 跨 LX1-LX2），门极电阻 R6-R9 垂直置于对应引脚列上
+- 手工正交走线：178 段导线（自动在 T 点/引脚处拆分），12 个网络标签（CC1/CC2/DPC/DMC/EN），25 个电源/地符号，11 个 NC；无 A* 自动布线
+- 输入链左上（R5→R2 竖排交错电容 C4/C5/C7/C12 消除长型号文字重叠）；电池采样/滤波在右下（R3/R4/C2 + C13/C10/C11/C8 间距 100）；配置电阻电容排成一行（NTC/RVSET/RPSET/VCCIO/RBAT_NUM/VCC5V）；LED/EN 在底部
+- 说明：编辑器导出 PNG 像素 y = 1170 − 接口坐标 y，因此全部放置/走线按 y→1170−y 变换以获得设计朝向；网表不变
+- 校验：DRC 0 error / 0 warning；网表 45 元件逐脚比对 0 差异；A3 单页 1676x1191；178 导线 / 25 符号 / 45 元件
+- 交付：case3_netlist.enet / case3_schematic.png / MakitaPD_C3_5S2P_140W.eprj3 已更新
