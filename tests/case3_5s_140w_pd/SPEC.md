@@ -115,3 +115,12 @@ VCC5V VCCIO EN KEY LED20 LED19 LED_A LED_B LED_C NTC RVSET RPSET RBAT_NUM CC1 CC
 - [x] 料号（LCSC）覆盖 44/44 颗生效件
 - [x] 待核实项已标注：PSET=27k 时充电侧自然限 100W（待实测）、L1 饱和电流 ≥15A（待核规格书）、系统库无实时库存/价格
 - [x] 与工程说明差异已记录：Figure 11 中 R5 为旁路路径（Q5 不画不焊）；EN 按 Figure 11 改为 SW1→R34 43k→BAT + R35 10k 下拉；CC_BDO 悬空默认 Sink
+
+
+## 修订记录 V1.0.6（2026-12-18，用户决策 1C/2B/3A/4B）
+
+- **1C 连线**：功率级（Q1–Q4/L1/C16/C17/R6–R9）、输入与电池采样（R1–R5/C1/C2/BAT 电容及 U1 7–11、21–23）、配置（RVSET/RPSET/RBAT_NUM/RNTC+C22/C25/C26）、LED 网络（R32/R33/D1–D4）全部用导线直连；CC1/CC2/DPC/DMC/EN 等控制脚保留短 stub + 网络标签；电源/地仍用电源/地符号。
+- **2B 幅面**：单页 A3（1655×1170，Drawing-Symbol_A3），标题栏单页 P1。
+- **3A 布局**：按 IP2366 datasheet V1.20 Figure 11 与常见开源 IP2366 版式重排（H 桥在上方、U1 居中、输入在左、电池/配置/LED 在右）。
+- **4B 大电流端子**：新增 `BAT1`（XT60PW-M，LCSC C98732，30A）作为 B+/B− 大电流端子预留符号：pin2(+)→BAT，pin1(−)→GND，pin3/pin4 机械脚 NC；PCB 阶段改为立式铜片取电触点。
+- **校验**：A3 单页；DRC 0 error / 0 warning；网表 45 元件，对照原 44 元件网络逐脚一致（仅新增 BAT1.1=GND、BAT1.2=BAT）。
