@@ -27,12 +27,21 @@ A1–A7（需求→规格、存量复用、工程生成、ERC/DRC、交付物、
 
 ```bash
 bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":true' -- doctor
-bash scripts/record_case.sh 深度求索 DeepSeek V3.1 T1 "doctor 桥连接" '"connected":true' -- doctor
 ```
 
 脚本会自动清掉本机注入的 `ELECTRON_RUN_AS_NODE` / `NODE_OPTIONS` 干扰变量（见 `scripts/ENV_SETUP.md`），保证 CLI 正常执行。
 
 ## 当前进度
 
-- 腾讯 / 混元 Hy：A1–A4 已记录（见 `腾讯/混元-Hy.md`）。
-- 深度求索 / DeepSeek：待用 DeepSeek 跑同一组用例后自动生成。
+- 腾讯 / 混元 Hy：T1–T4 已记录（见 `腾讯/混元-Hy.md`）。
+- 当前申报只含已留证的腾讯混元，避免虚报。
+
+## 后续补跑（作品定稿后）
+
+全部作品完成并定稿后，可用其他模型驱动**同一定稿版本、同一组用例**补跑留证：
+
+```bash
+bash scripts/record_case.sh <厂商> <模型> <版本> T1 "doctor 桥连接" '"connected":true' -- doctor
+```
+
+若补跑通过，再把该厂商补充进申报，保证与腾讯记录的版本/用例可比。

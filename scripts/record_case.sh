@@ -6,8 +6,9 @@
 #   bash scripts/record_case.sh <厂商> <模型> <版本> <用例编号> <用例名称> <期望产物关键词> -- <命令...>
 #
 # 示例 (腾讯/混元):
-#   bash scripts/record_case.sh 腾讯 混元 Hy A1 "doctor 桥连接" '"connected":true' -- doctor
-#   bash scripts/record_case.sh 深度求索 DeepSeek V3.1 A1 "doctor 桥连接" '"connected":true' -- doctor
+#   bash scripts/record_case.sh 腾讯 混元 Hy T1 "doctor 桥连接" '"connected":true' -- doctor
+# 作品定稿后补跑其他模型时，换掉厂商/模型/版本即可（用例与版本须与已记录的一致）:
+#   bash scripts/record_case.sh <厂商> <模型> <版本> T1 "doctor 桥连接" '"connected":true' -- doctor
 #
 # 逻辑: 执行命令 -> 捕获完整 stdout/stderr -> 按关键词判定 PASS/FAIL -> 追加到
 #        evidence/<厂商>/<模型>-<版本>.md （同一模型同一用例累计，形成连续记录）
