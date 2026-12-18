@@ -16,3 +16,4 @@ _ds_text.txt
 .worktmp/
 *.bak_20*
 *.bak_*/
+.cleanup_backup/

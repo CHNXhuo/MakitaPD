@@ -155,3 +155,14 @@ A4 横向（1170×825）从左到右分区，元件中心间距≥100：
   - 注意：`KT-0805R` 落盘后 COMPONENT 的 partId 是 `E6C0805UR.1`（库符号 subPart 名），是正常绑定，不是错件；旧 KT-0603R COMPONENT 已 0。
 - 校验：17 器件 / 全部引脚网络与 v6 逐脚比对 **完全一致**（PIN NETS MATCH=True，纯改封装不动电气）；`sch_Drc.check(true,false,true)`=**0**（0 error/0 warning）；保存并重取网表 nlLen=52991 非空。
 - 交付物已覆盖 `output/`：`.eprj3/`、`case1_netlist.enet`(55,910B)、`case1_bom.csv`(6 颗料号/封装更新)、`case1_schematic.png`(154,891B，位号/值无压线)。改前版本备份为 `*.bak_20261218_111927`。
+
+---
+
+## v7.1 · 2026-12-18 11:54 工程迁移与统一（C1_user_check → 项目内规范工程）
+
+- 用户要求：工程迁移到 `E:/QQ/Download/MakitaPD`；统一到 `C1_user_check` 那份内容；命名规范化（去掉 user_check 字样）。
+- 方案（已与用户对齐）：以 `E:/Documents/LCEDA-Pro/projects/C1_user_check` 的工程本体为准（内部工程名本就是 `MakitaPD_C1_1S_5V2A`），覆盖项目内 `output/MakitaPD_C1_1S_5V2A.eprj3`，成为项目内唯一权威工程。
+- 只迁移工程本体（`.eprj3` 元数据 + sch/pcb/panel + intro），**不带入** A 目录里过时的 `final.enet/user.enet/final.png/user.png`（封装计数还是 5×0805/6×0603 的旧版）。交付网表/图/BOM 仍用项目内已验证的 `case1_*`（v7 0805、逐脚一致、DRC 0）。
+- 迁移后验证：`open --path <output工程> --headless` → `openProject`+`waitForReady`+`openDocument(9c5170…)` → `sch_Drc.check`=**0**（0/0）；网表 17 器件、引脚逐脚与交付基线完全一致；6 颗封装均 0805（R:0805W8F1001T5E, D:KT-0805R）。
+- 旧目录 `C1_user_check` 处理：先打包备份到项目 `.cleanup_backup/migrate_c1_20261218_115613/`（含 `C1_user_check_FULL` 与 `output_eprj3_before`），再用 `SHFileOperationW(FOF_ALLOWUNDO)` 移入回收站（可撤销）。确认迁移前无 alive 会话占用。
+- 经验：迁移源目录里混有历史导出文件时，只搬工程本体、交付物用项目内已校验版本，避免把旧封装网表带进来。
