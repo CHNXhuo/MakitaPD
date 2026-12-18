@@ -51,6 +51,25 @@ description: >-
 5. 判定：全通过出报告；否则定位问题 → 回 eda-build 增量修 → 回到 1
 ```
 
+## 网络标记三态扫描 + 悬空审计（视觉整理类必做）
+
+来源方法论：lceda-operation-notes（`references/lceda-api-safety.md`）。它用 `sch_Primitive*` / Run API Gateway，咱们用 `sch_Source*` / `sch_Document` CLI（v4.1.128），**API 名不同但方法通用**——吸收方法，不照搬调用。
+
+**改导线/标签/符号后，网表对得上不等于图干净**——还要确认没有"视觉上悬空"的网络标记。扫描时分三类标记，不要只看报错的那一类：
+
+1. 根 `_NETLABEL_` 属性（`ATTR key="_NETLABEL_"`, `parentId:"$$root"`）——悬空的视觉标签候选；白色小字/极小字号(None)也算，别只过滤可见文字。
+2. 导线上的 `key:"NET"` 属性（`ATTR` 挂在导线/lineGroup 上）——**空 NET 属性不一定是错**，很多导线内部就带空 net 记录，别按值删。
+3. 电源/地符号（`COMPONENT` + 子属性 `Name` / `Global Net Name`）——它可能电气上悬空而根 `_NETLABEL_` 数为 0。
+
+**悬空判定（netflag）**：读 `<page>.esch2`，建导线端点/线段索引（ tolerance ≈ 0.75 单位）。符号的连接点（本项目实测＝COMPONENT 的 x/y 锚点）必须被满足其一：有一条**真实非零长度**导线段穿过/端点落在该点，或有**外来器件引脚**落在该点（坐标容差内）。注意：
+- 排除符号自身引脚，否则每个符号都"自连"，真悬空的会被漏掉；
+- 零长度导线落同点**不算**有效证据，除非另有真实导线段或外来引脚；
+- 电气连通后还要做**视觉归属**检查：电源符号要落在"拥有/消耗该网络"的模块里，落在隔壁时钟/复位块里即使网表对也算可读性不合格。
+
+**修完重新全量扫一遍**：根 `_NETLABEL_` 悬空数应为 0、`dangling` netflag 数为 0、且预期网络不变。
+
+**防匿名网名（关键）**：`valueVisible:false` 可能被编辑器归一化回 `true`；移动已有 NET 标签属性还可能让编辑器把可见标签重建成根 `_NETLABEL_`，文字还在但真实网名变成 `$3Nxxx` 匿名网名。**因此每次改完网络标记，判据是导出的网表在受影响引脚上是预期网名**（不是截图、也不是"属性还在"）。C1 的 `$1N60/SHOWDANDLING` 断网就是这类。
+
 ## 量化判定标准
 
 | 项 | 通过标准 |
@@ -88,6 +107,8 @@ description: >-
 | DRC 报某器件 `MISSDEVICE / MISSFOOTPRINT / ATTRMATCHCODE` | 该器件被 `update(properties=…)` 改过属性导致会话内失绑 → `sch_SourcePrimitiveComponent.replace({..., libraryUuid:'0819f05c4eef4c71ace90d822a990e87', name:'<器件库名>'})` 从系统库重绑（C1 v3 的 SW1 实测） |
 | 电源类芯片外围是"每脚 stub+标签" | 不合 sch-style §2：DC-DC/电池管理/LDO 等要照数据手册典型应用电路**直连**成参考电路块（只有 MCU 允许每脚标签）→ 回 eda-build 改直连 |
 | 网表读到的仍是旧值 | 补 `waitForAllDocsConsistent` 后重读 |
+| 截图 PNG 文件大小非零但图是黑的/桌面/旧画面 | 屏幕休眠或视区没固定：截图前保持唤醒、先 `zoomToRegion` 固定视区、等 1500–1800ms；PNG 必须**打开目视或像素采样**，非全黑/全白/桌面才算证据（lceda-operation-notes 实测） |
+| 改完 NET 标签属性，文字还在但网表该脚变 `$3Nxxx`/空 | 编辑器把可见标签重建成根 `_NETLABEL_`、真网名丢了：以网表判据为准，回 eda-build 把导线 net 名补回（不显示文字用 eda-build 的"移页外+valueVisible:false"做法），重导网表核对引脚 |
 | 网表出现 `$1Nxx` 自动网名 / DRC `SHOWDANDLING` | 导线 net 名为空或漏名（多段转角/汇流处断开）→ 回 eda-build 把所有导线补回 net 名（不显示文字用 `updateNetLabel` 移页外） |
 | DRC `NETOBJECTONGRID`（warn） | 导线端点/标签坐标不在 10 网格上 → 调到 10 的倍数（改完重跑 DRC） |
 | 重开工程后网表变了 / 符号脚 net 为空 | 符号直贴引脚（没经导线）或漏 save → 回 eda-build 补短导线并 save；重开后必须再次逐引脚核对网表 |
@@ -100,7 +121,9 @@ description: >-
 ## 量化自检
 
 - [ ] DRC error = 0 或有逐条说明
-- [ ] 网表逐引脚核对通过（不是只看有输出）
+- [ ] 网表逐引脚核对通过（不是只看有输出），受影响引脚网名未被改成 `$3Nxxx` 匿名网名
+- [ ] 改过导线/标签/符号后做过网络标记三态扫描：根 `_NETLABEL_` 悬空 0、dangling 电源/地符号 0、预期网络不变
+- [ ] 截图已目视/像素校验（非全黑/全白/桌面/旧画面）
 - [ ] 目视核对 sch-style：MCU 以外芯片（DC-DC/电池管理/LDO/运放等）与外围件**导线直连**、布局与数据手册典型应用电路一致，无"每脚标签"；电源/地为符号；位号+值无重叠
 - [ ] 交付物齐全：网表 / BOM / PNG / 工程包 / run.log
 - [ ] `.epru` 通过 `format validate`，或 `SCHEMA_REQUIRED` 已定位为平台 no-connect 字段精简并写明

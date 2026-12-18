@@ -108,6 +108,21 @@ description: >-
 - **大输出别直接喷 stdout**：导出/网表 base64 先重定向到临时文件再解析，避免上下文被撑爆。
 - **调用参数**：`invoke --session <id> --code-file <file> --timeout <ms>`；批量写操作给足超时（C1 的 49 条线给了 120s）。
 
+## API 安全通则（吸收自 lceda-operation-notes，方法论层）
+
+来源：GitHub `TigerBruce/lceda-operation-notes`。它走 `sch_Primitive*` + Run API Gateway（V3.2.x），咱们走 `sch_Source*` + CLI（v4.1.128）。**下列 A 类通用，B 类是 Gateway 特有、仅作了解，不要照搬到本工具链。**
+
+**A. 通用（必须遵守）**
+- **每次写有界超时 + 读回计划 + 回退路径**：没有读回手段或回退方案就不写。脆弱 API 先在草稿页试，再上正式页。
+- **首次只读逐个调用，不要一次混多个 API**：混调曾在现场返回 500 并断 WebSocket；咱们调试时也一次 `invoke` 干一件事、先看返回再下一步。
+- **批量写"表面成功"也可能部分生效**：不要重放同一批；逐个对象读回确认，再单独 `save()`。写后必须读回验证（坐标/net/属性），别信返回值。
+- **netflag 只能"新建替换"不能直接改**：电源/地符号不是普通元件，`modify`/`update` 位置会报"仅当器件类型为元件时允许使用"。移动符号＝**先加新符号 → 读回确认 → 再按 primitiveId 删旧符号**（避免中途失败把唯一的电源/地符号删掉）。咱们用 `addNetFlag` / `removeNetFlag` 同理（见 sch-style §1）。
+- **导线按共享坐标并网络**：信号线的拐点/端点若压到相邻 GND/电源线的端点，网表里会并成同一个 net（3 脚晶振 HSE_IN 压到 GND 端点就变 GND）。信号 dogleg 要绕开相邻电源/地端点；**每次改线后导出网表核对受影响引脚**，不能只看截图。
+- **文字对齐**：多行文本常被编辑器居中而忽略左对齐请求——按最长行的视觉中心放 x 锚点；网表/文字的 `valueVisible` 可能被归一化，判据用读回+网表。
+
+**B. Gateway 特有（了解即可，本 CLI 工具链不适用）**
+- `modify` 为双参数 `modify(primitiveId, patchObject)`（非 `modify({primitiveId,…})`）；矩形框 `get` 读回负 Y、`modify` 要写视觉正 Y（翻转陷阱）；HTTP 500 视为未知状态先读回再重试；`/health` 与 `/execute` 不并行、桥接端口 49620–49629 自动重连窗口 25–30s。这些是 Run API Gateway 的行为，用 CLI 时不会遇到；若将来改用 Gateway 再按原文核验。
+
 ## Windows 环境（本机坑，必须遵守）
 
 所有 CLI 调用经 `scripts/record_case.sh`，它内置：
