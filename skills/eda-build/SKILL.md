@@ -85,6 +85,7 @@ description: >-
 - **`createProject` 不会自动打开工程**：不 `openProject` 时 `createSchematic()` 返回 `undefined`。
 - **重试必须幂等**：每次都 `createProject` 会让云端多出空工程——C1 因此多建了一个空的 `MakitaPD_C1_1S_5V2A`，在 GUI 里打开正是空白。建完 uuid 立刻记录。
 - **`getAllProjectsUuid()` 在新的 headless 会话返回 `[]`**：不能靠它判重/找回工程，恢复靠 run.log 里记下的 uuid。
+- **⚠️ 交付副本 ≠ 用户 GUI 工作工程，改前先确认用户看的是哪份**（C1 v7 踩坑）：`output/MakitaPD_C1_1S_5V2A.eprj3` 是从 `E:\Documents\LCEDA-Pro\projects\C1_user_check` 复制出的交付副本，是**两份独立工程**。用户 GUI 打开的通常是 `C1_user_check`。只改 output 副本 → 用户界面看不到（"怎么没看到"）。判断/操作用户正在看的工程：`lceda-pro session list` 找 `status:alive, headless:false, path:...C1_user_check` 的会话 id，直接 `invoke --session <该id>` 就地改（界面即时刷新），改完在该会话里 `sch_Document.save()` 落盘；再决定是否同步交付副本。改用户会话属于写操作，先告知用户。
 - **ONLINE 模式没有 `.eprj3` 文件夹**：`mode switch` 被锁（`MODE_SWITCH_LOCKED`），只能导出 `.epro2`。
   **切到 HALF_OFFLINE 后，`createProject(name,…)` 直接在 `E:\Documents\LCEDA-Pro\projects\<name>\` 落盘原生 `.eprj3` 文件夹**（含 `<name>.eprj3` 元数据 + `sch/` + `pcb/` + `panel/`），复制该文件夹即交付（C1 v2 实测）。
 - **半离线新会话打开已有工程**：`openProject(pid)` → `waitForReady(pid)` → 确认 `getCurrentProjectInfo()` 非空 → 再 `openDocument(pageUuid)` + `waitForDocumentReady`；若 `sch_Drc.check` 报 `doctype(-1) not support check sch drc`，是文档没开好（工程未 ready 时就 openDocument），重开即可。
