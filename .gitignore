@@ -17,3 +17,6 @@ _ds_text.txt
 *.bak_20*
 *.bak_*/
 .cleanup_backup/
+
+# 炼制输入源：下载的官方 PDF / EVM 工程包（资料留在本地，不入库）
+/1/

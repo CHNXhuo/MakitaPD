@@ -20,6 +20,7 @@ description: >-
 - 官方 easyeda-cli skill（`SCH_Drc` / `SCH_Netlist` / `SCH_ManufactureData` / `SYS_FileManager`）
 - `SPEC.md`（对照基准，来自 power-spec）
 - `scripts/record_case.sh`
+- 领域读取参考（用到对应芯片时读）：`references/ip2366-i2c.md`（IP2366_I2C 通信铁律 + 关键寄存器，仅 I²C 型号）。芯片专属知识，不写进通用校验流程。
 
 ## 校验流程（C1 实测通过，2026-12-17）
 

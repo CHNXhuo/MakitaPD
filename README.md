@@ -32,6 +32,8 @@
 
 每个 Skill 有独立 `SKILL.md`（触发条件、输入、步骤、输出、量化判定），可单独安装、单独运行、单独测试。`eda-build` 编排官方 `easyeda-cli` skill，不重复造轮子。
 
+领域参考库（芯片专属知识，以 `references/` 挂载、不污染通用规则）：`power-spec/references/ip2366-design.md`（IP2366 型号版本/配置电阻表/官方 BOM/EVM 实测避坑）、`eda-verify/references/ip2366-i2c.md`（IP2366_I2C 通信铁律与关键寄存器）。均从官方 datasheet + 立创开源 EVM 项目（CC BY-NC-SA，已署名）提炼方法论，非复制工程。
+
 ## 三个跨规格验证案例（证明通用性）
 
 | 案例 | 电池规格 | 功率需求 | 拓扑 | 验证点 |
