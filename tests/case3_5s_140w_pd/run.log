@@ -1,0 +1,88 @@
+# C3 运行记录（run.log · 5S2P 140W 双向 · IP2366 标准 LED 版）
+
+- 日期：2026-12-18（13:04–13:40）
+- 环境：TraeCode ｜ 嘉立创EDA专业版 v4.1.128（**HALF_OFFLINE 模式**，CLI `lceda-pro.exe`）
+- 工程：`MakitaPD_C3_5S2P_140W` ｜ projectId `93dfef093668333b501a7af058e4205a4ecffee346f4960d54a42e3c9fdbe386`
+- 原理图：`Schematic1` / 图页 `P1`（schematicUuid `bf521ca7aebfae08`，pageUuid `752ae5b20d176920`）
+- 工程落盘：`E:\Documents\LCEDA-Pro\projects\MakitaPD_C3_5S2P_140W\`（原生 `.eprj3` 文件夹，已复制到 `output/MakitaPD_C3_5S2P_140W.eprj3/`）
+- 方案来源：`MakitaPD140_V1.0_工程说明.md` V1.0.5（按 IP2366 datasheet V1.20 Figure 11 校正）+ 用户确认（标准 LED 版、只画生效件、CC_BDO 悬空不贴）
+
+## 1. 方案决策（用户确认后冻结）
+
+| 问题 | 决策 |
+|---|---|
+| 屏幕/I²C 版 vs 标准 LED 版 | **标准 LED 版**（"那就不要屏幕了，改回 led 方案"） |
+| CC_BDO 是否经 1k 贴 VCCIO | **改成不贴（悬空）**——默认 Sink，"更在意插充电器自动开机充电" |
+| 画哪些件 | **只画生效件 44 颗**；Q5、C14/C15、R21/R22、RCC_BDO 等 NC 件不画 |
+| 料号 | 查系统库选型补齐（立创编号 44/44） |
+| 规格疑点 | 按 datasheet Figure 11 修正后画（EN 改为 SW1→R34 43k→BAT + R35 10k 下拉；CC1/CC2 直连不串 5.1k；删 I²C 版 R23/R24、C3、R10、R11/R17） |
+
+## 2. 环境修复（过程记录）
+
+- 启动 `lceda-pro.exe` 报 EPERM：`E:\Documents\LCEDA-Pro\logs\logs` 无法写。只读排查：该文件为 0 字节日志级别标记（app.js `eL()` 的 `writeFileSync(En,"")`），ACL 正常。
+  处理：结束旧进程，将 `logs` 改名 `logs.bak_20261218`，重启后 CLI owner 桥连通（doctor `connected:true`，mode `HALF_OFFLINE`）。
+- 统一用 headless 会话执行：`lceda-pro.exe open --headless true` → session `83016397-f1bb-492d-9f3d-3363cfcb17d8`；调用需 `env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS`。
+
+## 3. 建工程
+
+| 步骤 | 结果 |
+|---|---|
+| `dmt_Project.createProject('MakitaPD_C3_5S2P_140W', …, 描述)` | uuid `93dfef09…be386`；磁盘 `projects\MakitaPD_C3_5S2P_140W\`（`.eprj3` 文件夹 + sch/pcb/panel） |
+| `dmt_Schematic.createSchematic()` | `Schematic1` + 页 `P1`（pageUuid `752ae5b20d176920`）；同时误建的空图 `Schematic1_1`（仅 A4 图框占位、0 元件）在收尾时用 `deleteSchematic("144a7ea44822c714")` 删除（与 C1 同一现象） |
+| 删除探针 | 查库阶段试放的 R99 用 `sch_SourcePrimitiveComponent.remove(primitiveId)` 删除；元件数=44 |
+
+## 4. 选型与查库（LCSC）
+
+- 逐条 `lib_Device.search(term, …, limit, 1)` / `lib_Device.getByLcscIds` 选型（`batchSearchDevices` 报 internal error，未用）。
+- 系统库不返回库存/价格字段（如实记录，BOM 不含库存/单价）。
+- 24 类料号：U1 IP2366_BZ_D `C9900272921`、Q1–Q4 AER4051AE `C9900292685`、L1 SRYH.1050.YF220MT00 `C53308997`、R2/R4 WW12NR005FTL `C5356684`、R5 LRAM12CFTR000 `C5121027`、R1 `C144556`、R3 `C2907220`、R6–R9 `C51934133`、R32/R33 `C17408`、R34 `C17695`、R35 `C17414`、RPSET `C17593`、RBAT_NUM `C17455`、RVSET `C17855`、RNTC `C49247661`、C1 `C13967`、C2 `C28323`、C4/C5/C10/C11 `C9900186844`、C7/C8 `C970686`、C12/C13/C25/C26 `C6534398`、C16/C17/C22 `C5137467`、D1–D4 `C2295`、SW1 `C318938`、USB `C393939`。
+- 待核：L1 饱和电流 ≥15A 需核规格书；PSET=27k 充电侧自然限 100W 待实测。
+
+## 5. 布局（A4 横向 1170×825；坐标 y 向上，工程自绘）
+
+- 主控 U1 (540,430)；Type-C USB (190,470)（mirror，引脚朝右）。
+- 输入/采样（上排）：R5(140,600)、R2(300,600)、C7(440,600)、C4(140,660)、C5(300,660)、C12(440,660)、R1(580,610)、C1(580,675)。
+- 功率级（按功能分散、网络标签互连）：
+  - 输入半桥（左下）：R7(150,150)+Q1(290,150)、R6(150,240)+Q2(290,240)、C17(440,240)。
+  - 输出半桥（顶部条带 y=750）：R8(110,750)+Q3(230,750)、R9(405,750)+Q4(525,750)、C16(690,750)、L1(850,750)。
+- 电池采样/滤波/配置/EN（右带 3 列×6 行，x=740/880/1020，y=340…665）：R4/R3/C2、C13/C10/C11、C8/RNTC/C22、RVSET/RPSET/RBAT_NUM、C26/C25、R35/R34/SW1。
+- LED：D1(920,234)、D2(920,284)、D3(1030,254)、D4(1030,304)；R32(600,250)、R33(755,250)。
+
+## 6. 连线（sch-style：GND 符号 + 信号 stub/标签；156 导线 / 102 标签 / 22 GND 符号 / 9 NC）
+
+- 2-pin 阻容/LED：两端短 stub + 网络标签；GND 端 stub + Ground 符号（22 个，rot0 朝下；Q4 源极 GND 符号 rot180 朝上避开上排）。
+- U1：左 5–20、右 21–39 各 35 长 stub+标签；pin26 AGND 85 长 stub→GND 符号；pin41 EP→GND 符号；TEST1–5(40,1–4) 与 pin6、pin24 共 7 脚 `setNoConnect`。
+- USB：VBUS×2 / CC1 / CC2 / DPC×2 / DMC×2 stub+标签；A8/B8 NC；GND：A1B12 单脚 stub+Ground；B1A12+Shell1–4 五脚竖向汇流后 Ground（rot180）。
+- MOS 源极三脚母线：3 竖线 + 2 横线汇流到标签（Q1/Q3→LX1/LX2）或 Ground 符号（Q2/Q4）；栅极电阻 pin2 与 MOS G 脚直连导线（Q1G/Q2G/Q3G/Q4G）。
+- 漏极标签：Q2 垂直 stub 标签；Q1/Q3/Q4 用短拐弯（水平段）标签，避免竖排文字与邻件/页框冲突，端点均落 10 网格。
+- LED 极性：KT-0805R pin1(A) 在右、pin2(K) 在左 → D1(右 LED_A/左 LED_C)、D2(右 LED_C/左 LED_A)、D3(右 LED_B/左 LED_C)、D4(右 LED_C/左 LED_B)，两组反并联。
+
+## 7. 校验
+
+| 项 | 命令/方法 | 结果 |
+|---|---|---|
+| DRC | `dmt_EditorControl.openDocument(752ae5b2…)` → `waitForDocumentReady` → `waitForAllDocsConsistent` → `save()` → `sch_Drc.check(true,false,true)` | **0 条**（0 error / 0 warning） |
+| 网表 | `sch_Netlist.getNetlist("JLCEDA")` → 解析 `components[*].props.Designator` + `pinInfoMap[*].net` 与预期表逐脚比对 | 44/44 器件；144 带网络引脚 + 9 NC；37 网络；**mismatches = 0** |
+| 关键网络计数 | GND 30 脚、BAT 9、VIN_RAW 10、LX1 7、LX2 7、LED_A 3、LED_B 3、LED_C 5 | 与电路一致 |
+| 持久化 | `save()` 后重读工程（`getAllSchematicsInfo` 仅 1 张图 `Schematic1`）；导出即最终工程状态 | ✅ |
+| 目视 | 整页 + 顶部条带/左下/中下/标题栏局部裁剪检查 | 标题栏无重叠；无文字出框；位号/值可读 |
+
+## 8. 过程踩坑与修复（供 Skill 沉淀）
+
+1. **LED 方向导致网络冲突**：通用 2-pin 规则假设 pin1 在左，但 KT-0805R pin1 在右，两根 stub 在引脚之间重叠把 LED_A/LED_C 短接，`addNetLabel` 报 PARAM_INVALID"网络名冲突"。修复：D1–D4 单独按 pin1→右 stub、pin2→左 stub，并清掉错线错标签重加。
+2. **`sch_SourcePrimitiveComponent.update` 移件后 D3/D4 报 MISSDEVICE/MISSFOOTPRINT**（器件-封装绑定丢失）。改为 `remove + add`（会分配新 Unique ID，仅原理图阶段可接受）；后续移动 8 颗件均用 remove+add。
+3. **`getElementsInRegion` 需工程在前端打开文档**；`sch_Drc.check` 需先 `openDocument(pageUuid)` + `waitForDocumentReady`，否则报 `doctype(0) not support check sch drc`。
+4. **标题栏真实范围与直觉不同**：用 PNG 像素检测（框线色 160,0,0）得出标题栏占 `x≥460, y≤190`；原布局功率级右半（C16/L1/R8/Q3/Q4 及 Q4 GND 符号）与 R32/R33 落在其内。处理：清空全部旧布线，8 颗件 remove+add 迁到顶部条带/中部空位，再按新引脚坐标重新生成全部 156 导线 + 102 标签 + 22 符号（`gen_c3_wires2.py`）。
+5. **竖排标签过长**：竖直 stub 末端标签会沿导线方向竖排文字，位于页顶的 Q3/Q4 漏极标签出框、Q1 漏极标签穿 Q2 母线。改为拐弯水平段标签（Q1/Q3/Q4），并保证标签锚点落在 10 网格（否则 DRC `NETOBJECTONGRID`：VIN_SW/BAT_SW/LX2 3 条 → 调 y+20/+10、x+45 后归零）。
+6. **清理导线/标签/符号**：整页 `getElementsInRegion(types:["Wire","NetLabel","NetFlag"])` 后逐个 `sch_SourcePrimitiveWire.remove` / `sch_SourcePrimitiveAttribute.removeNetLabel` / `sch_SourcePrimitiveComponent.removeNetFlag(primitiveId)`；区域查询会多返回 22 条与 NetFlag 重名的 NetLabel，删除时报 `PRIMITIVE_NOT_FOUND`，属正常（312 成功 + 22 skip + 0 error）。
+7. **多余空原理图**：`createSchematic` 同时自动生成 `Schematic1_1`（仅 A4 图框占位），用 `dmt_Schematic.deleteSchematic` 删除，交付工程只含 `Schematic1/P1`。
+8. HALF_OFFLINE 下 `getBomFile` 不可用 → BOM 由导出的 `.enet` 中 `components[*].props` 生成（C4/C5/C10/C11、U1、Q1–Q4 个别描述系统库为空，按工程说明补齐）。
+
+## 9. 交付物（output/）
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| `MakitaPD_C3_5S2P_140W.eprj3/` | 1.47 MB（P1.esch2 1,459,288 B） | 原生 `.eprj3` 工程文件夹（sch/Schematic1 + pcb + panel + intro），单页 A4 |
+| `case3_netlist.enet` | 136,340 B | 网表（JLCEDA，44 器件 / 37 网络 / 144 带网络引脚） |
+| `case3_bom.csv` | 6,305 B | BOM 44 行 / 24 类料号，全部带立创编号（UTF-8 BOM） |
+| `case3_schematic.png` | 227,368 B | 原理图 A4（1191×846） |

@@ -1,0 +1,96 @@
+{
+  "name": "MakitaPD_C3_5S2P_140W",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 13:04:06",
+  "updated_at": "2026-12-18 13:04:06",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "C3: Makita 5S2P 100W in / 140W out PD power bank (IP2366 standard LED)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "50aab33ae3ed1f36",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "17b7a18d35a73ff7": {
+        "uuid": "17b7a18d35a73ff7",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "bf521ca7aebfae08": {
+        "uuid": "bf521ca7aebfae08",
+        "name": "Schematic1",
+        "board": "",
+        "source": "",
+        "version": "1797571798489",
+        "updateTime": 1797571798489
+      }
+    },
+    "sheets": {
+      "752ae5b20d176920": {
+        "uuid": "752ae5b20d176920",
+        "title": "P1",
+        "schematic_uuid": "bf521ca7aebfae08",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797571798489",
+        "updateTime": 1797571798489
+      }
+    },
+    "pcbs": {
+      "0e665f368e8fb975": {
+        "uuid": "0e665f368e8fb975",
+        "title": "PCB1",
+        "board": "17b7a18d35a73ff7",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797570250354",
+        "updateTime": 1797570250354
+      }
+    },
+    "panels": {
+      "5ccd68c5f8a093aa": {
+        "uuid": "5ccd68c5f8a093aa",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "50aab33ae3ed1f36",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
