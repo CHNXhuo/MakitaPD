@@ -272,6 +272,8 @@ R2/R4 用 **5mΩ 1206 1% 金属合金电阻**，不要用普通厚膜电阻。I�
 | V1.0.4 | 2026-12-18 | C1 工程迁移并统一到项目内 `tests/case1_1s_5v2a/output/MakitaPD_C1_1S_5V2A.eprj3`（以用户工作版 `C1_user_check` 工程本体为准，命名规范化）；旧工作目录备份后进回收站，项目内只留唯一权威工程 |
 | V1.0.5 | 2026-12-18 | 按 IP2366 datasheet V1.20 Figure 11 校正 C3 电路并定稿：EN 改为 SW1→R34 43k→BAT + R35 10k 下拉；CC1/CC2 直连不串 5.1k；H 桥 Q1~Q4、路径 Q5 不焊改 R5 0Ω 旁路；补 C16/C17/C22/R1/R3/R32/R33/C12/C13/C25/C26 等；**CC_BDO 悬空（不贴 RCC_BDO）**；定稿**标准 LED 版、只画生效件 44 颗**；§1.2/§2.2/§3/§4.2/BOM 同步更新 |
 | V1.0.6 | 2026-12-18 | C3 工程落地：`tests/case3_5s_140w_pd/output/MakitaPD_C3_5S2P_140W.eprj3`（44 颗生效件、单页 A4、标准 LED 版）；DRC 0 error / 0 warning；网表 44 器件 / 144 带网络引脚 / 37 网络逐脚一致；BOM（24 类料号全带立创编号）/ 网表 / 原理图 PNG 同步交付；SPEC.md、expected.md、run.log 补齐 |
+| V1.0.7 | 2026-12-18 | C3 单页 A3 手工布局重排：U1 旋转 90°、H 桥横置、178 段正交走线、新增 BAT1 XT60 端子（45 元件）；DRC 0/0、网表逐脚 0 差异 |
+| V1.0.8 | 2026-12-18 | C3 视觉清爽化：隐藏全部 178 个网名标签 + 引脚名文字（仅改 `esch2` 的 `valueVisible`，位号/值保留）；git diff 归一化证明电气零变化、网表 45 器件逐脚一致、DRC 13 条为 V1.0.7 固有与本次无关；原理图 PNG 更新为清爽版。风格经验炼成 `sch-style/references/evm-open-source-style.md`（对齐开源 EVM 板） |
 
 ---
 

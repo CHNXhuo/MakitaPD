@@ -104,3 +104,12 @@
 - 说明：编辑器导出 PNG 像素 y = 1170 − 接口坐标 y，因此全部放置/走线按 y→1170−y 变换以获得设计朝向；网表不变
 - 校验：DRC 0 error / 0 warning；网表 45 元件逐脚比对 0 差异；A3 单页 1676x1191；178 导线 / 25 符号 / 45 元件
 - 交付：case3_netlist.enet / case3_schematic.png / MakitaPD_C3_5S2P_140W.eprj3 已更新
+
+=== V1.0.8 视觉清爽化（2026-12-18 22:45–23:20）===
+- 用户诉求：C3 原理图"太乱"，要改善视觉效果；方案=隐藏网名文字但保留电气连接，风格对齐开源 EVM 板；全权交由 AI 改。
+- 诊断乱源：① V1.0.7 手工走线后 178 个 NET label 全 valueVisible=true（满页 VBUS/LX1/BAT/HG1 绿色网名）；② 110 个 Pin Name 可见（U1 周围 HG1/LG1/CSP1 等文字挤成一团）；③ 网名横竖混排视觉噪音大。C1 定稿靠"隐藏冗余文字"清爽，C3 漏做。
+- 做法：直接改 `<page>.esch2`——178 个 `ATTR key=NET` + 61 个仍可见的 `Pin Name` 设 `valueVisible=false`（共 239 行）。解析行需对第二段 `.rstrip('|')` 去结尾符。位号/值全部保留。
+- 电气零变化证明：`git diff` 239 行，把 `valueVisible:(true|false)` 归一化后比较，239 个唯一键全部为纯 valueVisible 差异、0 个其他差异——导线 WIRE/引脚 PIN 一字节未动。改前/改后网表 45 器件逐脚比对 0 差异；DRC 13 条（12 NETOBJECTONGRID + 1 CHECKFLOATPIN）为 V1.0.7 手工布局固有，与隐藏文字无关（原始基线即 13 条）。
+- 风格 skill：从 EVM 开源项目原理图提炼"功能分块框+中文注释+配置电阻对照表+网名精简"→ `skills/sch-style/references/evm-open-source-style.md`，SKILL.md 加指针；eda-build 补"批量隐藏网名+getPngFile 缓存坑"。
+- 坑：getPngFile 对同一工程路径有缓存、大图反复导出超时→必须在全新路径副本上导出且先 getCurrentProjectInfo 预热返回非 null；最终采用实验副本 exp_hidden.png（隐藏 NET+PinName 的真实渲染）更新交付 PNG。
+- 交付：case3_schematic.png 更新为隐藏后清爽版（311933B）；工程 esch2 更新；网表/BOM 不变。
