@@ -83,7 +83,7 @@ description: >-
 | 源码合规 | `.epru` 经 `format validate` → ok:true；若报 `SCHEMA_REQUIRED` 且定位到 `NO_CONNECT` ATTR 缺样式字段，属云端对 API 属性精简的平台现象，记录说明即可（编辑器可开、DRC 正常），不要为过校验删 no-connect |
 | 规格一致 | SPEC 关键参数与器件清单逐项对照，偏差 0 |
 | 交付完整 | 网表 + BOM + 原理图 PNG + 工程（**HALF_OFFLINE：原生 `.eprj3` 文件夹**）+ 校验日志；**PNG 必须实际给用户看（present 到回复）**——每次画完/改完原理图都要给，不要只报"改好了"让用户开嘉立创 |
-| 改版对比 | 网表逐脚 diff=0（与黄金网表比）、DRC 条数不增（存量 12 条 LED `NETOBJECTONGRID` 属固有）；PNG 目视复核通过 |
+| 改版对比 | 网表逐脚 diff=0（与黄金网表比）、DRC 条数不增（V1.0.11 起已可做到 DRC 0/0：D 引脚与所有导线/标签落 10 网格；若仍有存量 `NETOBJECTONGRID` 须逐条说明）；PNG 目视复核通过 |
 | 产物格式 | ONLINE 模式：`.epro2` + `.epru`（无 `.eprj3`）；**HALF_OFFLINE 模式：`projects\<name>\<name>.eprj3` 文件夹（C1 v2 实测交付格式）** |
 
 ## 增量改版（需求变更时）

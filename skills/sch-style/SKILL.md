@@ -107,7 +107,7 @@ description: >-
 | L（水平）| `rotation:0` | pin1 `(cx-20,cy)`、pin2 `(cx+20,cy)` |
 | C（竖）| `rotation:270` | pin1 `(cx,cy+20)` 上、pin2 `(cx,cy-20)` 下 |
 
-- **半桥**：上管 D 引 20 长 stub → 母线标签（VIN_SW 或 BAT_SW）；上管 S 三脚横线引出 → 竖直导线 → 下管 D = 中点（LX1 / LX2）；下管 S 三脚横线连一处 → 短导线 → `Ground` 符号（rot0 朝下）；栅极电阻 R7/R8 水平放栅极外侧，pin2 用导线接 G，pin1 stub 20 → 驱动标签（HG1/HG2）。
+- **半桥**：上管 D 引 20 长 stub → 母线标签（VIN_SW 或 BAT_SW）；**源极/漏极 3 个并联脚画"梳形"**：三脚各引 10 长竖线 → 一根横杠（三脚汇流）→ 中点单根竖线接下一节点（上管 S 汇到 LX 主水平线；下管 S 汇流后中点下引 → `Ground` 符号 rot0），下管 D 单根竖线向上接中点；不要再把三脚横线直接画在 LX 线上（三个 T 点+圆点很难看）或只画一根穿过中间脚的线（不连通）。栅极电阻 R7/R8 水平放栅极外侧，pin2 用导线接 G，pin1 stub 20 → 驱动标签（HG1/HG2）。
 - **全桥**：两半桥并排（左臂 mirror:false、右臂 mirror:true，栅极都朝外）；**L1 水平跨在两中点之间**（LX1 水平线—L1 pin1、L1 pin2—LX2 水平线一条直线）；自举电容 C16/C17 竖直立在 LX 水平线上（下脚 pin2 落在交点，**把水平线拆成两段让端点落在 pin2 上**），上脚 stub → BST 标签。
 - **⚠️ 并联脚必须逐脚落在导线端点**：源极 3 脚横线若只画一根 `cx→cx+20` 的线，中间脚 pin2 只是"被导线穿过"——EDA **不算连接**，网表该脚变空 + DRC `CHECKFLOATPIN`。横线必须在中间脚处拆成两段（`cx→cx+10`、`cx+10→cx+20`）或单独补分支。
 - 所有坐标落 10 网格（x 带 5 尾也会 `NETOBJECTONGRID`）。
@@ -185,4 +185,12 @@ description: >-
 - **旋转/镜像前先探测引脚几何**（C3 V1.0.10）：`update({primitiveId,x,y,rotation,mirror})` 后 `get({designator})` 读回 `pins[].x/y`（U1 rot0=竖放、rot90=横放；Q rot0=漏极朝上源极朝下栅极左；R rot0 pin1 左 pin2 右；`mirror:true` 让 pin2/pin1 左右互换且文字不翻转——优先 mirror 而不是 rot180 翻字）。
 - **`sch_SourcePrimitiveRectangle` 只有 `add`/`remove`**（2026-12-19 查 API 确认，无 update/move/resize）：改框只能 remove+add；单条 invoke 逐条执行。
 - **整页重排配方（C3 V1.0.10，一步到位版）**：① 读 `getElementsInRegion`（Wire/NetLabel/NetFlag/Rectangle/Text/Component）+ 每器件 `get` 得 pins → 生成 plan.json（Python）；② 一次 invoke `del_all`（动态扫描删全部 Wire/NetLabel/NetFlag，C3 323 条 8s 完成）；③ 一次 invoke 批量 `update` 45 个器件到新 x,y,rotation,mirror；④ 一次 invoke 批量 `add` 全部导线（138 条）；⑤ 一次 invoke 批量 `addNetLabel/addNetFlag`（145 个）；⑥ 逐条 invoke 删旧框/旧文字（6+11）→ 逐条加新框/新文字；⑦ 开文档 save → DRC + 网表与黄金网表逐脚比对（0 差异、DRC 条数不增）→ 换新路径副本导 PNG → 看 PNG 微调。
-- **改版验收铁律**：网表逐脚 diff=0、DRC 条数与改前一致（存量 12 条 LED `NETOBJECTONGRID` 属固有）、PNG 已目视。
+- **改版验收铁律**：网表逐脚 diff=0、DRC 条数不增（存量 12 条 LED `NETOBJECTONGRID` 属固有）、PNG 已目视。
+- **V1.0.11 复排实测（一次做到 DRC 0/0 + 无重叠）**：
+  - **重排必须原样保留每个器件的 `mirror`**：J1 是 `mirror:true`（引脚在右 x=205）；`update(..., mirror:false)` 会把引脚翻到 x=135 → 整块断网。重排前 dump 每器件 mirror，move 时原值带回。
+  - **删导线会连带吞掉同端点串联/合并的相邻线**（实测删 Q1.S 竖线后 LX1 主线整段消失、Q2.D 竖线也没了 → 断网）：删完必须重新 `getElementsInRegion` 该区域，把缺的线段补回再验网表。
+  - **stub 长度 ≥ 标签文字宽 + 15**（netlabel rot0 文字自锚点右移 ~12 起渲染）：U1 左列 stub 50（"VIN_RAW"≈38+12）、J1 40、U1 右列 20；否则标签压引脚号。左列标签文字朝右伸，用加长 stub 解决（无 rot180 需求）。
+  - **引脚间距按符号实测，不要假设同值件同符号**：C1/C2（横放电容符号）pin ±15，C4/C13 等 ±20；旋转后仍是 ±15。把 C1 中心放 y+5（1025）让 pin 回到 10 网格（1040/1010）。D 符号 pin 相对原点 y=-14（rot0），竖放用 rot90（cx=X-14，pin1 上）/rot270（cx=X+14，pin1 下）让 pin 落 x=X。
+  - **10 网格**：总线/导线端点/标签全部 10 倍数。USB GND 总线 x=272 → 13 条 `NETOBJECTONGRID`，改 280 即清零；D 引脚坐标 310/350 也把旧版 12 条 LED 存量告警清掉 → **DRC 0 error / 0 warning**。
+  - **不要隐藏器件自带值文字**（D2/D4 的 Name 曾被去重隐藏 → 补回 `valueVisible:true` 并摆到符号右侧 (x+5, y-5/+5)）；确要用自由 Text 代替长型号时，放到器件原生"值"槽位 (x+15, y-10)，在位号 (x+15, y) 下方不重叠。
+  - 重排后新加导线的 NET 文字默认又可见 → 再跑一遍"隐藏非 label 端点 NET 属性"（esch2 `valueVisible:false` + `updateNetLabel` 移页外，两步都做），并复核 DRC/网表。
