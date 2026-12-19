@@ -113,3 +113,16 @@
 - 风格 skill：从 EVM 开源项目原理图提炼"功能分块框+中文注释+配置电阻对照表+网名精简"→ `skills/sch-style/references/evm-open-source-style.md`，SKILL.md 加指针；eda-build 补"批量隐藏网名+getPngFile 缓存坑"。
 - 坑：getPngFile 对同一工程路径有缓存、大图反复导出超时→必须在全新路径副本上导出且先 getCurrentProjectInfo 预热返回非 null；最终采用实验副本 exp_hidden.png（隐藏 NET+PinName 的真实渲染）更新交付 PNG。
 - 交付：case3_schematic.png 更新为隐藏后清爽版（311933B）；工程 esch2 更新；网表/BOM 不变。
+
+=== V1.0.9 按参考图风格重做：IP2366 按 MCU 画法（每脚 stub+标签），分区框+标题（2026-12-19 10:00–10:35）===
+- 用户纠正规则定义：是否直连看引脚数——约 10 脚及以下的 DC-DC/Boost/充电管理芯片才直连外围；**多脚芯片（40 脚 IP2366 按 MCU 对待）每脚短 stub + 网络标签**，不拉长导线连功率器件。对齐开源 IP2366-EVM 图。
+- 同步改 skill：sch-style §2 表改为引脚数规则（≤10脚直连 / 多脚芯片 stub+标签）；§2.1-5、§2.2、§4、§5 反例同步；references/evm-open-source-style.md §5 改为"IP2366 像 MCU 每脚 stub+标签"。
+- 做法（全程 API；空布局=删除旧180导线→移动器件→按网表重建）：
+  * 清旧：getElementsInRegion 全页 [Wire,NetLabel,NetFlag] 删 178 导线/153 标/25 符号；后查出 3 根漏删旧线（149=146+3），按 primitiveId 删干净。
+  * 重排：45 器件平移到 6 个分区（输入/功率级/U1/电池/配置/LED+EN），16 颗垂直阻容旋转 180°（信号脚在上、GND 在下）。
+  * 布线：146 个带网引脚 = 115 个"20 长 stub + addNetLabel" + 31 个"stub + Ground 符号"（按出边方向定旋转）。
+  * **重大修复**：重建前对比发现 V1.0.7 手工版网表与正确网表(V1.0.6 enet)不一致——U1 引脚镜像错位(如 pin5 VBUS 接到 DMC、pin15 LG1 接到 GND)、Q1–Q4 三个并联源/漏脚只连一脚、C10/C11/C13 BAT端空、BAT1 全空。本次以 V1.0.6 网表为准逐脚重建后**全部修回**：45 器件逐脚 0 差异。
+  * 装饰：长型号名(GRM32ER71H226KE15L等)在图上改短——不能改 Name 公式(改 ={Value} 会报 ATTRMATCHCODE)，改为隐藏 Name 文字+加独立 Text("22uF"×4, "10kΩ")；D2/D4 同名 LED 文字隐藏去重；6 个分区加 Rectangle 边框 + Text 标题。
+  * 避坑：Rectangle/Text 批量 remove/add 曾让 invoke 挂起超时 → 改为「每条一个 invoke 单独文件」逐条执行；bash 循环里读 CRLF 文件要把 \r 去掉否则 cjs SYNTAX_ERROR；长型号改短导致 ATTRMATCHCODE(1) → 恢复原 Name 公式即消。
+- 校验：网表 45 器件逐脚与 V1.0.6 正确网表 0 差异；DRC 12 条全部 NETOBJECTONGRID（LED符号引脚126/154不在10网格的固有项，与重建前同数）；PNG 1676×1191 (302KB)。
+- 交付：case3_schematic.png 更新（分区块风格）；工程/网表(值仍与enet一致)/BOM 保持有效。备份：.worktmp/c3_v108_bak_20261219_100542、.worktmp/c3_relayout_bak_20261218_224700。
