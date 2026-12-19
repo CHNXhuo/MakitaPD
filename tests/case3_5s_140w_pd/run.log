@@ -126,3 +126,13 @@
   * 避坑：Rectangle/Text 批量 remove/add 曾让 invoke 挂起超时 → 改为「每条一个 invoke 单独文件」逐条执行；bash 循环里读 CRLF 文件要把 \r 去掉否则 cjs SYNTAX_ERROR；长型号改短导致 ATTRMATCHCODE(1) → 恢复原 Name 公式即消。
 - 校验：网表 45 器件逐脚与 V1.0.6 正确网表 0 差异；DRC 12 条全部 NETOBJECTONGRID（LED符号引脚126/154不在10网格的固有项，与重建前同数）；PNG 1676×1191 (302KB)。
 - 交付：case3_schematic.png 更新（分区块风格）；工程/网表(值仍与enet一致)/BOM 保持有效。备份：.worktmp/c3_v108_bak_20261219_100542、.worktmp/c3_relayout_bak_20261218_224700。
+
+=== V1.0.10 按用户返工：U1 竖放 + 功率级直连全桥 + 分区框重排（2026-12-19 10:40–11:05）===
+- 用户诉求：① USB 没进框 ② 框边贴器件太近、要留白 ③ 框排列整齐（东一个西一个） ④ 长条器件 U1 竖放不要横放 ⑤ 4 MOS 搭成全桥（照 mppt），不要网络标签 ⑥ 问框能否拉伸移动（答：Rectangle 只有 add/remove，只能 remove+add）⑦ skill 记：每次绘图后导出 PNG 给用户看
+- 做法：Python 生成 plan（45 器件新坐标 + 138 导线 + 118 标签 + 27 符号 + 6 框 + 11 文本）→ headless 会话执行：del_all（323 项 8s）→ 45 update → 138 wire add → 145 item add → 逐条 remove 旧 6 框/11 文本 → 逐条 add 新框/文本 → save
+- 布局：列 L x48..798 / 列 R x838..1588；行 860..1170 / 500..830 / 195..470；U1 框 48..400、BAT 框 440..1588（行2 左窄右宽，两列外边界对齐）
+- 功率级全桥（XL=1010,XR=1410,YQ1=1060,YQ2=980,Ymid=1020）：Q1/Q2 左臂、Q3/Q4 右臂(mirror)、R7/R6 左、R8/R9 右(mirror)、L1 (1210,1020)、C16 (1070,1040)、C17 (1350,1040)；30 条直连导线 + 8 标签 + 2 GND 符号
+- 坑：源极 3 并联脚横线跨过中间脚 → pin2 空网 CHECKFLOATPIN；改为在 pin2 处拆两段（各 10 长）后消失
+- 坑：新 add 的导线 NET 属性默认可见（LX1/GND/QxG 小字）；只把 esch2 valueVisible=false 导出仍显示 → 再用 updateNetLabel 把 16 个 attr 移到 (-500,-500) 两者都做才消失
+- 校验：网表 157 脚逐脚与 V1.0.9 金表 diff 0；DRC 12 条 NETOBJECTONGRID（LED 固有，与改前一致）；PNG 1679x1195（导出 2184x1706 含页外空白，按红色图框 bbox 裁掉）
+- skill：sch-style +§2.3 全桥直连 / §2.4 竖放 / §3.1 框规则 / §6 实测；eda-build 补 5 条；eda-verify 补 2 条；evm-open-source-style 修 §2/§5

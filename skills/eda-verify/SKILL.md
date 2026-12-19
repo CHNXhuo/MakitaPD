@@ -82,7 +82,8 @@ description: >-
 | BOM | 导出成功，器件数/位号/立创编号齐全（C1：17 元件 / 9 类料）；HALF_OFFLINE 下 `getBomFile` 报错时由 `.enet` 的 `components[*].props` 生成 |
 | 源码合规 | `.epru` 经 `format validate` → ok:true；若报 `SCHEMA_REQUIRED` 且定位到 `NO_CONNECT` ATTR 缺样式字段，属云端对 API 属性精简的平台现象，记录说明即可（编辑器可开、DRC 正常），不要为过校验删 no-connect |
 | 规格一致 | SPEC 关键参数与器件清单逐项对照，偏差 0 |
-| 交付完整 | 网表 + BOM + 原理图 PNG + 工程（**HALF_OFFLINE：原生 `.eprj3` 文件夹**）+ 校验日志 |
+| 交付完整 | 网表 + BOM + 原理图 PNG + 工程（**HALF_OFFLINE：原生 `.eprj3` 文件夹**）+ 校验日志；**PNG 必须实际给用户看（present 到回复）**——每次画完/改完原理图都要给，不要只报"改好了"让用户开嘉立创 |
+| 改版对比 | 网表逐脚 diff=0（与黄金网表比）、DRC 条数不增（存量 12 条 LED `NETOBJECTONGRID` 属固有）；PNG 目视复核通过 |
 | 产物格式 | ONLINE 模式：`.epro2` + `.epru`（无 `.eprj3`）；**HALF_OFFLINE 模式：`projects\<name>\<name>.eprj3` 文件夹（C1 v2 实测交付格式）** |
 
 ## 增量改版（需求变更时）
@@ -113,7 +114,8 @@ description: >-
 | 截图 PNG 文件大小非零但图是黑的/桌面/旧画面 | 屏幕休眠或视区没固定：截图前保持唤醒、先 `zoomToRegion` 固定视区、等 1500–1800ms；PNG 必须**打开目视或像素采样**，非全黑/全白/桌面才算证据（lceda-operation-notes 实测） |
 | 改完 NET 标签属性，文字还在但网表该脚变 `$3Nxxx`/空 | 编辑器把可见标签重建成根 `_NETLABEL_`、真网名丢了：以网表判据为准，回 eda-build 把导线 net 名补回（不显示文字用 eda-build 的"移页外+valueVisible:false"做法），重导网表核对引脚 |
 | 网表出现 `$1Nxx` 自动网名 / DRC `SHOWDANDLING` | 导线 net 名为空或漏名（多段转角/汇流处断开）→ 回 eda-build 把所有导线补回 net 名（不显示文字用 `updateNetLabel` 移页外） |
-| DRC `NETOBJECTONGRID`（warn） | 导线端点/标签坐标不在 10 网格上 → 调到 10 的倍数（改完重跑 DRC） |
+| DRC `NETOBJECTONGRID`（warn） | 导线端点/标签坐标不在 10 网格上 → 调到 10 的倍数（改完重跑 DRC）；**重排时器件新坐标也要落 10 网格**（x 带 5 尾同样会报）。整块平移 dx/dy 取 5 的倍数可保持奇偶性 |
+| DRC `CHECKFLOATPIN` 指向 MOS 的 pin2（中间那个并联脚） | **导线"穿过"引脚中间不算连接**——EDA 只认导线端点接到引脚。把横线在该引脚坐标处拆成两段（如 `cx→cx+10`、`cx+10→cx+20`），每脚都落在导线上（C3 V1.0.10 实测） |
 | 重开工程后网表变了 / 符号脚 net 为空 | 符号直贴引脚（没经导线）或漏 save → 回 eda-build 补短导线并 save；重开后必须再次逐引脚核对网表 |
 | HALF_OFFLINE `getBomFile` 抛 `reading 'uuid'` | 平台接口缺陷：由 `.enet` 的 `components[*].props` 生成 BOM，并在 run.log 写明来源 |
 
@@ -126,7 +128,8 @@ description: >-
 - [ ] DRC error = 0 或有逐条说明
 - [ ] 网表逐引脚核对通过（不是只看有输出），受影响引脚网名未被改成 `$3Nxxx` 匿名网名
 - [ ] 改过导线/标签/符号后做过网络标记三态扫描：根 `_NETLABEL_` 悬空 0、dangling 电源/地符号 0、预期网络不变
-- [ ] 截图已目视/像素校验（非全黑/全白/桌面/旧画面）
+- [ ] 截图已目视/像素校验（非全黑/全白/桌面/旧画面），**并把 PNG 给用户看**（present 到回复；每次原理图改动都要）
+- [ ] 改版后网表逐脚 diff=0、DRC 条数不增（与改前比）
 - [ ] 目视核对 sch-style：MCU 以外芯片（DC-DC/电池管理/LDO/运放等）与外围件**导线直连**、布局与数据手册典型应用电路一致，无"每脚标签"；电源/地为符号；位号+值无重叠
 - [ ] 交付物齐全：网表 / BOM / PNG / 工程包 / run.log
 - [ ] `.epru` 通过 `format validate`，或 `SCHEMA_REQUIRED` 已定位为平台 no-connect 字段精简并写明
